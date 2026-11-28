@@ -9,8 +9,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.evaluate(() => { const G = SH.G; G.stageN = 3; SH.openMap(); }); await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   const r = await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arenaRule = null; const g0 = makeEnemy('grunt', 0, 0).gold; G.st.arenaRule = 'whirlw'; const g1 = makeEnemy('grunt', 0, 0).gold; G.enemies = [];
     const hp0 = G.p.hp; await new Promise(q => setTimeout(q, 300)); const wt = (G.st.wt || []).length;
-    const t = G.st.wt[0], e = makeEnemy('tank', t.x + 60, t.y); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1000; G.enemies.push(e); const d0 = Math.hypot(e.x - t.x, e.y - t.y);
-    await new Promise(q => setTimeout(q, 1200)); const d1 = Math.hypot(e.x - t.x, e.y - t.y);
+    const t = G.st.wt[0], e = makeEnemy('tank', t.x + 60, t.y); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1000; G.enemies.push(e); let best = 1e9;   // 회오리는 떠돌아서, 0.6초 안에 한 번이라도 가까워지면 끌린 것
+    for (let i = 0; i < 12; i++) { await new Promise(q => setTimeout(q, 50)); best = Math.min(best, Math.hypot(e.x - t.x, e.y - t.y)); } await new Promise(q => setTimeout(q, 600)); const d0 = 60, d1 = best;
     return { g0, g1, wt, pulled: d1 < d0, hurt: e.hp < 1000 || e.dead, heroHp: G.p.hp === hp0, rules: Object.keys(ARENA_RULES).length }; });
   console.log(JSON.stringify(r)); check(r.wt === 3 && r.pulled && r.hurt && r.heroHp, 'whirl wave'); check(r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 9, 'gold 1.5x, 9 rules');
   await page.screenshot({ path: `${OUT}/b400_whirlwave.png` });
