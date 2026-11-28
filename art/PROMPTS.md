@@ -521,3 +521,27 @@ GRID RULES (strict):
 BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
+### M-③ UI 부품 6개 → `ui2_title` `ui2_close` `ui2_star` `ui2_btn` `ui2_panel` `ui2_node`
+```
+TASK: one game UI KIT SHEET with exactly 6 separate items arranged in a grid of 3 columns x 2 rows, read left to right, top row first. PREMIUM interface parts for a fantasy mobile RPG menu, like a high-end game. All parts are EMPTY: no words, no letters, no numbers on them.
+
+LAYOUT (very important): the whole 3x2 grid must sit in the LOWER-LEFT part of the image. Leave a big EMPTY pure white margin along the TOP edge (the top 15% of the image height) and along the RIGHT edge (the right 15% of the image width). The TOP-RIGHT CORNER of the image (the right 30% of the width x the top 20% of the height) must be COMPLETELY EMPTY white, with no part of any item in it. Also leave a thin empty white margin along the left and bottom edges.
+
+ITEMS:
+1. (top-left) TITLE RIBBON: a wide horizontal royal ribbon banner, about 4 wide x 1 tall: deep purple velvet center plate with a thick shiny gold border, curled ribbon tails on both ends, a small glowing gem in the top middle. The center is empty for text.
+2. (top-middle) CLOSE BUTTON: a round button with a thick gold rim, a dark navy glossy center and a bold white X, a shiny highlight at the top.
+3. (top-right) STAR: one big shiny gold star with a bright highlight and a soft glow, for star ratings.
+4. (bottom-left) ACTION BUTTON: a wide pill-shaped button, about 3.5 wide x 1 tall: glossy orange-gold face with a bright glassy highlight on the top half, a thick lighter gold rim, a dark brown outline, small sparkles at the ends. The face is empty for text.
+5. (bottom-middle) PANEL FRAME: a SQUARE ornate frame seen straight from the front: a dark navy-purple glass center with a soft inner glow, a thick gold border with engraved swirls, an ornate gold corner piece with a red gem on each of the 4 corners, and a small gold diamond in the middle of each side. The four sides are straight and identical so the frame can be stretched.
+6. (bottom-right) STAGE BADGE: an empty round medallion with a thick gold rim, a glossy ruby-red center and four small gold spikes around it, for map stage markers.
+
+STYLE: bright cartoon fantasy game UI matching the attached images: thick clean dark outlines, bold saturated colors, cel shading with strong highlights, lots of shine, gold trim and glowing gems.
+
+GRID RULES (strict):
+- Exactly 6 items, each centered in its own cell, each filling about 70% of its cell width or height.
+- VERY WIDE empty white gaps between the items; no item may touch or come near another.
+- No labels, no numbers, no text, no letters anywhere.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
