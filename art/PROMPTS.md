@@ -469,3 +469,55 @@ GRID RULES (strict):
 BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
+
+## 🗺 지도 머리판 그림 (Build 416 준비, 픽스버스용) — 첨부: `art/ref/ui_icons_ref.png`(옛 아이콘) + `art/ref/STYLE_MASTER.png`
+### M-① 고급 아이콘 6개 → `ui2_tower` `ui2_cave` `ui2_arena` `ui2_fnt` `ui2_spend` `ui2_map`
+```
+TASK: one game UI ICON SHEET with exactly 6 separate icons arranged in a grid of 3 columns x 2 rows, read left to right, top row first. These are PREMIUM menu button icons for a fantasy mobile RPG, like a high-end game. Make them look rich, shiny and magical.
+
+LAYOUT (very important): the whole 3x2 grid must sit in the LOWER-LEFT part of the image. Leave a big EMPTY pure white margin along the TOP edge (the top 15% of the image height) and along the RIGHT edge (the right 15% of the image width). The TOP-RIGHT CORNER of the image (the right 30% of the width x the top 20% of the height) must be COMPLETELY EMPTY white, with no part of any item in it. Also leave a thin empty white margin along the left and bottom edges.
+
+STYLE: the same cartoon style as the first attached image (the old icons) but MUCH more detailed and premium: thick clean dark outlines, bold saturated colors, cel shading with strong highlights, gold trim, glowing gems, small sparkles, a soft colored magic glow behind each icon. Each icon is a standalone object, seen slightly from the front and above, NOT inside a frame, badge or circle.
+
+ICONS:
+1. (top-left) INFINITE TOWER: a tall slender magic tower of pale lavender stone with gold trim bands, glowing stained-glass windows, a pointed purple roof with a gold star on top, swirling violet magic and tiny stars around the top.
+2. (top-middle) TREASURE CAVE: a rocky cave entrance with a big glowing pile of gold coins and gems spilling out, a warm golden light from inside, a few sparkles.
+3. (top-right) ARENA: a round stone colosseum with gold rims, red banners with gold crowns on top, crossed swords in front of it.
+4. (bottom-left) WISHING FOUNTAIN: an ornate white marble fountain with gold trim, sparkling sky-blue water jets and floating bubbles, a few coins shining in the water.
+5. (bottom-middle) GOLD SPENDING: a big open treasure chest overflowing with shiny gold coins and a purple velvet coin pouch with a gold drawstring next to it.
+6. (bottom-right) ADVENTURE MAP: a rolled-open old parchment map with a dotted path, a red X, a small gold compass lying on its corner.
+
+GRID RULES (strict):
+- Exactly 6 icons, each centered in its own cell, each filling about 65% of its cell.
+- VERY WIDE empty white gaps between the icons; no icon may touch or come near another.
+- No labels, no numbers, no text.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere outside the soft glows, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
+### M-② 빈 버튼 판 6개 → `ui2_tile_purple` `_gold` `_red` `_sky` `_yellow` `_teal`
+```
+TASK: one game UI SHEET with exactly 6 separate EMPTY BUTTON PLATES arranged in a grid of 3 columns x 2 rows, read left to right, top row first. These are PREMIUM square menu button backgrounds for a fantasy mobile RPG, like a high-end game.
+
+LAYOUT (very important): the whole 3x2 grid must sit in the LOWER-LEFT part of the image. Leave a big EMPTY pure white margin along the TOP edge (the top 15% of the image height) and along the RIGHT edge (the right 15% of the image width). The TOP-RIGHT CORNER of the image (the right 30% of the width x the top 20% of the height) must be COMPLETELY EMPTY white, with no part of any item in it. Also leave a thin empty white margin along the left and bottom edges.
+
+EACH BUTTON PLATE: a rounded square tile (slightly taller than wide, about 1 : 1.15) seen straight from the front: a thick shiny gold rim with small engraved swirls, four small round gems at the corners, a glossy jewel-like inner face with a bright glassy highlight at the top and a darker bottom, a soft inner glow. The inner face is EMPTY: no icon, no symbol, no text inside.
+
+COLORS OF THE INNER FACE (in order):
+1. (top-left) royal magenta-purple with pink highlight, pink gems.
+2. (top-middle) warm amber-gold, yellow gems.
+3. (top-right) ruby red, red gems.
+4. (bottom-left) sky blue, cyan gems.
+5. (bottom-middle) sunny yellow-orange, orange gems.
+6. (bottom-right) emerald teal, green gems.
+
+STYLE: bright cartoon fantasy game UI matching the attached images: thick clean dark outlines, bold saturated colors, cel shading with strong highlights, shine.
+
+GRID RULES (strict):
+- Exactly 6 plates, all the SAME size and shape, each centered in its own cell, each filling about 70% of its cell.
+- VERY WIDE empty white gaps between the plates; no plate may touch or come near another.
+- No labels, no numbers, no text, no icons on the plates.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
