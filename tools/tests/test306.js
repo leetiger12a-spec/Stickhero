@@ -8,7 +8,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(900); await page.click('#bStart'); await page.waitForTimeout(400);
   await page.evaluate(() => { const G = SH.G; G.stageN = 3; SH.openMap(); }); await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   const r = await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; const st = G.st;
-    st.arena = 2; st.arenaRule = null; st.nextRule = 'whirlw'; st.nextTold = false; st.timer = 4.5; await new Promise(q => setTimeout(q, 300));
+    st.arena = 2; st.arenaRule = null; st.nextRule = 'whirlw'; st.nextFor = 3; st.nextTold = false; st.timer = 4.5; await new Promise(q => setTimeout(q, 300));
     const told = st.nextTold && G.texts.some(t => (t.txt || t.text || '').includes('회오리'));
     st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); return { told, told2: st.nextTold, now: st.arena, rule: st.arenaRule }; });
   console.log(JSON.stringify(r)); check(r.told2 === false && r.now === 3 && r.rule === 'whirlw', 'next wave is the told one'); check(r.told, 'told before');
