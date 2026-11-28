@@ -7,7 +7,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const page = await ctx.newPage(); const OUT = process.env.OUT || 'shots';
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(800);
-  check(await page.evaluate(() => document.querySelectorAll('#diffPills .pill').length === 5 && [...document.querySelectorAll('#diffPills .pill')].pop().textContent === '레전드'), 'legend pill');
+  check(await page.evaluate(() => document.querySelectorAll('#diffPills .pill').length === 6 && [...document.querySelectorAll('#diffPills .pill')][4].textContent === '레전드'), 'legend pill');
   await page.screenshot({ path: `${OUT}/b166_title.png` });
   await page.click('#bStart'); await page.waitForTimeout(400);
   const r = await page.evaluate(() => {
