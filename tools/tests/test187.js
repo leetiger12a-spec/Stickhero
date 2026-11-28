@@ -19,6 +19,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   check(r2.hp === 103 && r2.atk === 62, 'star pct'); check(r2.row.includes('★1/20'), 'star label'); check(r2.c29 > 20000, 'steep cost');
   await page.screenshot({ path: `${OUT}/b257_shop2.png` });
   const d = await page.evaluate(() => DIFFS.map(x => [x.name, x.ehp, x.edmg, x.boss]));
-  console.log(JSON.stringify(d)); check(d[0][1] === 0.5 && d[2][1] === 1.3 && d[4][3] === 2.8, 'diffs');
+  console.log(JSON.stringify(d)); check(d[0][1] === 0.5 && d[2][1] === 1.3 && d[4][3] === 4.5 && d[3][3] === 2.6, 'diffs');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
