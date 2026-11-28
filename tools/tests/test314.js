@@ -1,4 +1,4 @@
-// Build 427: 📜 새 퀘스트 3종 — 폭탄비 웨이브 깨기·가시 정예 잡기·레전드 이상 보스 잡기 (레전드에서만 나옴)
+// Build 427·430(업적 3개): 📜 새 퀘스트 3종 — 폭탄비 웨이브 깨기·가시 정예 잡기·레전드 이상 보스 잡기 (레전드에서만 나옴)
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.quests = [{ id: 'thornel', goal: 2, prog: 0, done: false }, { id: 'legboss', goal: 1, prog: 0, done: false }];
     for (let i = 0; i < 2; i++) { const e = makeEnemy('grunt', G.p.x + 200, G.p.y); makeElite(e, 'thorn'); G.enemies.push(e); killEnemy(e); }
     window.__bossN = 2; SH.spawnBoss(); G.boss.hp = 1; killEnemy(G.boss); G.diff = 2;
-    return { okN, okL, q: G.quests.map(q => q.done), rain: !!QUESTS.find(q => q.id === 'rainwq') }; });
-  console.log(JSON.stringify(r)); check(!r.okN && r.okL && r.q.every(Boolean) && r.rain, 'new quests');
+    const ac = ['rainw5', 'thorn10', 'myth_open'].map(k => ACH.find(a => a.id === k).p()[1]).join(); return { ac, okN, okL, q: G.quests.map(q => q.done), rain: !!QUESTS.find(q => q.id === 'rainwq') }; });
+  console.log(JSON.stringify(r)); check(r.ac === '5,10,1', 'new ach'); check(!r.okN && r.okL && r.q.every(Boolean) && r.rain, 'new quests');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
