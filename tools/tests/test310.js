@@ -1,4 +1,4 @@
-// Build 421·422(업적): 🐉 신화 난이도 — 잠김(레전드 보스 0) → 열림, 적 체력 6배·20% 빠름, 보스마다 특기, 금화 2배
+// Build 421·422(업적)·423(특기 알림): 🐉 신화 난이도 — 잠김(레전드 보스 0) → 열림, 적 체력 6배·20% 빠름, 보스마다 특기, 금화 2배
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     out.lock0 = !mythOpen(); renderDiff(); out.pillLk = document.querySelectorAll('#diffPills .pill')[5].textContent.includes('🔒');
     ST.legBoss = 1; out.open = mythOpen(); renderDiff(); out.pill = document.querySelectorAll('#diffPills .pill')[5].textContent === '신화';
     G.diff = 2; const h2 = makeEnemy('grunt', 0, 0).maxHp; G.diff = 5; const h5 = makeEnemy('grunt', 0, 0).maxHp; out.hp = h5 / h2; out.leg = legendOn() && mythOn();
-    G.enemies = []; G.boss = null; G.spawnAcc = -1e9; window.__bossN = 3; SH.spawnBoss(); out.mod = G.boss.mythMod !== undefined; const mb = ST.mythBoss || 0; G.boss.hp = 1; killEnemy(G.boss); out.mb = (ST.mythBoss || 0) - mb; out.ach = ['myth_boss', 'myth_night'].every(k => ACH.find(a => a.id === k)); G.diff = 2; return out; });
-  console.log(JSON.stringify(r)); check(r.lock0 && r.pillLk && r.open && r.pill, 'lock/unlock'); check(r.mb === 1 && r.ach, 'myth ach'); check(r.hp > 4.5 && r.leg && r.mod, 'myth power');
+    G.enemies = []; G.boss = null; G.spawnAcc = -1e9; window.__bossN = 3; SH.spawnBoss(); out.mod = G.boss.mythMod !== undefined; endIntro && G.intro && endIntro(); G.boss.x = G.p.x + 300; await new Promise(q => setTimeout(q, 3000)); out.ban = !!(G.banner && /신화 보스 특기/.test(G.banner.text)); const mb = ST.mythBoss || 0; G.boss.hp = 1; killEnemy(G.boss); out.mb = (ST.mythBoss || 0) - mb; out.ach = ['myth_boss', 'myth_night'].every(k => ACH.find(a => a.id === k)); G.diff = 2; return out; });
+  console.log(JSON.stringify(r)); check(r.lock0 && r.pillLk && r.open && r.pill, 'lock/unlock'); check(r.ban, 'myth banner'); check(r.mb === 1 && r.ach, 'myth ach'); check(r.hp > 4.5 && r.leg && r.mod, 'myth power');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
