@@ -546,3 +546,4 @@ BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borde
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
 ### M-①·②·③ ChatGPT용 — 각 프롬프트에서 LAYOUT 문단을 빼고 TASK 첫 문장 뒤에 "Wide landscape image (3:2)." 를 넣은 것
+### M-③ 제미나이용 — "Wide landscape image (3:2)." 빼고 TASK 아래 GEMINI CORNER 문단, 첨부 3번째로 `art/ui2_tiles_src.png`(받은 보석 판 — 금테 맞추기). 오른쪽 아래 칸(지도 칸 메달)에 ✦가 겹치면 그 칸만 다시.
