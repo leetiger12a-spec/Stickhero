@@ -545,3 +545,4 @@ GRID RULES (strict):
 BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no ground, no cast shadows, no sticker border, no text, no letters, no numbers, no watermark.
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
+### M-①·②·③ ChatGPT용 — 각 프롬프트에서 LAYOUT 문단을 빼고 TASK 첫 문장 뒤에 "Wide landscape image (3:2)." 를 넣은 것
