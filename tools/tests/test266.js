@@ -1,4 +1,4 @@
-// Build 350: 업적 3개(🗺 지도 5 · 💚 치유 정예 10 · 👑 황금 현상금 1) + 기록실 4칸
+// Build 350·409(바람·겨울 기록 5칸): 업적 3개(🗺 지도 5 · 💚 치유 정예 10 · 👑 황금 현상금 1) + 기록실 4칸
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   console.log(JSON.stringify(r)); check(r.n === 89 && r.e.every(x => !x) && r.got.every(x => x), 'achievements');
   await page.click('#bStats'); await page.waitForTimeout(300);
   const t = await page.evaluate(() => [...document.querySelectorAll('.st')].map(e => e.textContent)); const has = (a, b) => t.some(x => x.includes(a) && x.includes(b));
-  console.log(t.length); check(t.length === 70 && has('보물 지도', '5번') && has('치유 정예', '10마리') && has('황금 현상금', '1마리') && has('금고 저금', '1,234'), 'stat rows');
+  console.log(t.length); check(t.length === 75 && has('회오리 처치', '0') && has('영웅 카드 최고 등급', 'D') && has('보물 지도', '5번') && has('치유 정예', '10마리') && has('황금 현상금', '1마리') && has('금고 저금', '1,234'), 'stat rows');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
