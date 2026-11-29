@@ -14,7 +14,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   console.log(JSON.stringify(r)); check(r.xp === 100 && r.lv === 2 && r.bank === b0 - 300 && r.msg.includes('Lv 2'), 'treat gives xp, level up');
   await page.screenshot({ path: `${OUT}/b274_treat.png` });
   await page.evaluate(() => { ST.petXp.puppy = 9999; renderWard(); }); await page.click('#bTreat'); await page.waitForTimeout(100);
-  check(await page.evaluate(b => bankGold() === b, r.bank), 'no treat at max');
+  check(await page.evaluate(b => bankGold() >= b && document.getElementById('gachaMsg').textContent.includes('최고 레벨'), r.bank), 'no treat at max');   /* 펫 Lv 최고 → 업적 금고 보상이 들어올 수 있어 '줄지 않음'으로 봄 */
   await page.click('#petGrid .sw[data-i="0"]'); await page.waitForTimeout(100);
   check(await page.evaluate(() => document.getElementById('bTreat').style.display === 'none'), 'hidden without pet');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
