@@ -8,7 +8,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(900);
   const r = await page.evaluate(() => { const ids = ['tmap5', 'healel10', 'gbounty1']; checkAch(); const e = ids.map(i => !!((readJSON('stickhero_meta') || {}).ach || {})[i]);
     ST.tmaps = 5; ST.healElites = 10; ST.goldBounties = 1; ST.bankDeposits = 1234; checkAch(); const m = readJSON('stickhero_meta') || {}; return { n: ACH.length, e, got: ids.map(i => !!(m.ach || {})[i]) }; });
-  console.log(JSON.stringify(r)); check(r.n === 100 && r.e.every(x => !x) && r.got.every(x => x), 'achievements');
+  console.log(JSON.stringify(r)); check(r.n === 103 && r.e.every(x => !x) && r.got.every(x => x), 'achievements');
   await page.click('#bStats'); await page.waitForTimeout(300);
   const t = await page.evaluate(() => [...document.querySelectorAll('.st')].map(e => e.textContent)); const has = (a, b) => t.some(x => x.includes(a) && x.includes(b));
   console.log(t.length); check(t.length === 89 && has('투기장 대장', '0마리') && has('지진 정예', '0마리') && has('황금 보물 지도', '0번') && has('재생 몸 보스', '0마리') && has('회오리 처치', '0') && has('영웅 카드 최고 등급', 'D') && has('신화 보스', '0마리') && has('저격 정예', '0마리') && has('보물 지도', '5번') && has('치유 정예', '10마리') && has('황금 현상금', '1마리') && has('금고 저금', '1,234'), 'stat rows');

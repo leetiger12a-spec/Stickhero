@@ -1,4 +1,4 @@
-// Build 446: 퀘스트 3종 — 👑 투기장 대장 · 🔨 지진 정예 · 💚 재생 몸 보스
+// Build 446·449(업적 3개): 퀘스트 3종 — 👑 투기장 대장 · 🔨 지진 정예 · 💚 재생 몸 보스
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -19,5 +19,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page2.click('#bArena'); await page2.click('#bGoArena'); await page2.waitForTimeout(300);
   await page2.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arenaRule = 'captw'; G.st.captFor = 0; G.st.timer = ARENA_T - 2; await new Promise(q => setTimeout(q, 300)); const c = G.enemies.find(e => e.capt); c.hp = 0; killEnemy(c); });
   const q = await page2.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done)); console.log(q1.join(' '), q.join(' ')); check(q1.join() === 'captq:false,quakeel:true,regenb:true', 'quake/regen quests'); check(q[0] === 'captq:true', 'captain quest');
+  const ac = await page2.evaluate(() => ['capt10', 'quake10', 'goldmap3'].map(k => { const p = ACH.find(a => a.id === k).p(); return p[1]; }).join() + '|' + ACH.length); console.log(ac); check(ac === '10,10,3|103', 'ach 449');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
