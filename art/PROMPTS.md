@@ -547,3 +547,25 @@ QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
 ### M-①·②·③ ChatGPT용 — 각 프롬프트에서 LAYOUT 문단을 빼고 TASK 첫 문장 뒤에 "Wide landscape image (3:2)." 를 넣은 것
 ### M-③ 제미나이용 — "Wide landscape image (3:2)." 빼고 TASK 아래 GEMINI CORNER 문단, 첨부 3번째로 `art/ui2_tiles_src.png`(받은 보석 판 — 금테 맞추기). 오른쪽 아래 칸(지도 칸 메달)에 ✦가 겹치면 그 칸만 다시.
+
+## 🔥 새 무기 "불꽃 구슬" 그림 4개 (한 장 시트) — 첨부 ① `art/ref/STYLE_MASTER.png` ② `art/ref/weapons_ref.png` · ChatGPT용 (Build 470 준비)
+영웅 둘레를 빙글빙글 도는 불덩이 무기. 넣는 곳: ① `img/w_orb.webp` ② `img/w_orb_evo.webp` ③ `img/pj_fireball.webp` ④ `img/pj_fireball_evo.webp`
+```
+TASK: one game ITEM SPRITE SHEET with exactly 4 separate items arranged in a grid of 2 columns x 2 rows, read left to right, top row first. Wide landscape image (3:2).
+
+STYLE: the same bright cartoon game-icon style as the attached images (image 1 = the art style, image 2 = the existing weapon icons this new weapon must match): thick clean black outlines, bold saturated colors, cel shading with soft highlights, a little sparkle glow, chunky cute proportions. Each item is drawn as a standalone game icon, seen slightly from the front, NOT inside a frame or badge.
+
+ITEMS:
+1. (top-left) FIRE ORB SCEPTER weapon: a short magic scepter with a wooden handle and gold rings, topped by three curved gold claws holding a round glowing orange-red orb with swirling little flames inside it. Scepter tilted about 30 degrees, handle at the bottom-left, the same size and angle as the staffs in image 2.
+2. (top-right) EVOLVED SUN ORB SCEPTER: the same scepter shape but bigger and more powerful: gold handle with small red rubies, the claws hold a bright white-gold orb with blue-white sun flames and short sunburst rays around it. Same tilt as item 1.
+3. (bottom-left) FIREBALL: a small round cartoon fireball, bright orange and yellow, with a curly flame tail trailing to the LEFT (the ball is moving to the right). Simple and cute.
+4. (bottom-right) BLUE SUN FIREBALL: a bigger fireball with a white-hot center and blue-white flames, tiny gold sparks, flame tail trailing to the LEFT. About 1.3 times bigger than item 3.
+
+GRID RULES (strict):
+- Exactly 4 items, each centered in its own quarter of the image, each filling about 65% of its quarter.
+- VERY WIDE empty white gaps between the items; no item may touch or come near another.
+- No labels, no numbers, no text.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no shadows on the ground, no sticker border, no text, no letters, no numbers, no watermark.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
