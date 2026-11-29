@@ -1,4 +1,4 @@
-// Build 456: 퀘스트 3종 — 🩸 흡혈 웨이브 · ⏳ 느림 정예 · 🎲 탑 특별 층
+// Build 456·459(업적 3개): 퀘스트 3종 — 🩸 흡혈 웨이브 · ⏳ 느림 정예 · 🎲 탑 특별 층
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -14,5 +14,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'vampw'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q = await page.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done)); const nr = await page.evaluate(() => ST.newRuleClears || 0); console.log(q.join(' '), okT, nr); check(q.every(x => x.endsWith(':true')) && okT && nr === 2, 'quests 456');
+  const ac = await page.evaluate(() => ['vampw5', 'newrule10', 'shieldb3'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '5,10,3|106', 'ach 459');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
