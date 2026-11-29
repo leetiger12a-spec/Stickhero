@@ -1,4 +1,4 @@
-// Build 435: 📜 새 퀘스트 3종 — 해골 웨이브 깨기·저격 정예 잡기·신화 보스 잡기(신화에서만)
+// Build 435·439(업적 3개): 📜 새 퀘스트 3종 — 해골 웨이브 깨기·저격 정예 잡기·신화 보스 잡기(신화에서만)
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.quests = [{ id: 'sniperel', goal: 2, prog: 0, done: false }, { id: 'mythboss', goal: 1, prog: 0, done: false }];
     for (let i = 0; i < 2; i++) { const e = makeEnemy('grunt', G.p.x + 200, G.p.y); makeElite(e, 'sniper'); G.enemies.push(e); killEnemy(e); }
     window.__bossN = 2; SH.spawnBoss(); G.boss.hp = 1; killEnemy(G.boss); G.diff = 2;
-    return { okL, okM, q: G.quests.map(q => q.done), sk: !!QUESTS.find(q => q.id === 'skelwq') }; });
-  console.log(JSON.stringify(r)); check(!r.okL && r.okM && r.q.every(Boolean) && r.sk, 'quests 435');
+    const ac = ['skelw5', 'sniper10', 'mythchest5'].map(k => ACH.find(a => a.id === k).p()[1]).join(); return { ac, okL, okM, q: G.quests.map(q => q.done), sk: !!QUESTS.find(q => q.id === 'skelwq') }; });
+  console.log(JSON.stringify(r)); check(r.ac === '5,10,5', 'ach 439'); check(!r.okL && r.okM && r.q.every(Boolean) && r.sk, 'quests 435');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
