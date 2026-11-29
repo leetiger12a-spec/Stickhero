@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arenaRule = null; const g0 = makeEnemy('grunt', 0, 0).gold; G.st.arenaRule = 'rainw'; const g1 = makeEnemy('grunt', 0, 0).gold; G.enemies = [];
     const e = makeEnemy('tank', G.p.x + 40, G.p.y); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1000; G.enemies.push(e); G.hazards.push({ x: e.x, y: e.y, r: 62, warn: 0.2, life: 0.3, max: 0.3, tick: 0, slam: true, rain: true, dmg: 1 });
     await new Promise(q => setTimeout(q, 1600)); return { g0, g1, rain: G.hazards.filter(h => h.rain).length + (G.st.rainT !== undefined ? 1 : 0), hurt: e.hp <= 400 || e.dead, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.rain >= 1 && r.hurt, 'bomb rain'); check(r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 13, 'gold 1.5x, 13 rules');
+  console.log(JSON.stringify(r)); check(r.rain >= 1 && r.hurt, 'bomb rain'); check(r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 14, 'gold 1.5x, 14 rules');
   await page.screenshot({ path: `${OUT}/b424_rain.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
