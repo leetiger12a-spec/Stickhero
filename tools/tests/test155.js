@@ -15,7 +15,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     return { mx, st: wStat('boomerang'), scale: SCALE };
   });
   console.log(JSON.stringify(r));
-  check(r.st.count === 3 && r.st.dmg === 85, 'evo stat'); check(r.mx >= 3 && r.mx <= 6, 'big booms on screen ' + r.mx);
+  check(r.st.count === 2 && r.st.dmg === 128, 'evo stat'); check(r.mx >= 2 && r.mx <= 4, 'big booms on screen ' + r.mx);   /* Build 463: 3개 → 2개 · 화면 최대 4개 */
   check(Math.abs(r.scale - 412 / 620) < 0.01, 'scale');
   await page.evaluate(() => { SH.G.cam.x = SH.G.p.x; SH.G.cam.y = SH.G.p.y; }); await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/b220_boom.png` });
