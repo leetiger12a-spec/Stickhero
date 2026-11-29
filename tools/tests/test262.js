@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.merchant = { x: G.p.x, y: G.p.y, t: 40, k: 'bank', price, hold: 0 }; await new Promise(q => setTimeout(q, 1600)); return { paid: 1000 - G.gold, bank: bank() - b0, m: !!G.merchant, st: ST.bankDeposits }; }, price);
   const a = await buy(220), c = await buy(110); console.log(JSON.stringify(a), JSON.stringify(c));
   check(a.paid === 220 && a.bank === 110 && !a.m && c.paid === 110 && c.bank === 55 && c.st === 165, 'bank deposit');
-  check(await page.evaluate(() => MERCH.length === 8 && MERCH.find(o => o.k === 'bank').price(1) === 220), 'merch list');
+  check(await page.evaluate(() => MERCH.length === 10 && MERCH.find(o => o.k === 'bank').price(1) === 220), 'merch list');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
