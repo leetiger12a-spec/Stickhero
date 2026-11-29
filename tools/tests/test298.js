@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const t = G.st.wt[0], e = makeEnemy('tank', t.x + 60, t.y); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1000; G.enemies.push(e); let best = 1e9;   // 회오리는 떠돌아서, 0.6초 안에 한 번이라도 가까워지면 끌린 것
     for (let i = 0; i < 12; i++) { await new Promise(q => setTimeout(q, 50)); best = Math.min(best, Math.hypot(e.x - t.x, e.y - t.y)); } await new Promise(q => setTimeout(q, 600)); const d0 = 60, d1 = best;
     return { g0, g1, wt, pulled: d1 < d0, hurt: e.hp < 1000 || e.dead, heroHp: G.p.hp === hp0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.wt === 3 && r.pulled && r.hurt && r.heroHp, 'whirl wave'); check(r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 11, 'gold 1.5x, 11 rules');
+  console.log(JSON.stringify(r)); check(r.wt === 3 && r.pulled && r.hurt && r.heroHp, 'whirl wave'); check(r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 12, 'gold 1.5x, 12 rules');
   await page.screenshot({ path: `${OUT}/b400_whirlwave.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
