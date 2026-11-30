@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const P = PETS.findIndex(x => x.id); const pt = G.pet || {}; ST.petXp = ST.petXp || {}; const id = PETS[P].id, x0 = ST.petXp[id] || 0; petGainOne(P, pt); const px = (ST.petXp[id] || 0) - x0;
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, mag: G.p.magnet, px }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 28 && o.magw.wk === 'magw' && Math.abs(o.magw.mag / o.none.mag - 2) < 1e-6 && Math.abs(o.magw.hp / o.none.hp - 1.1) < 0.01, 'magnet week');
+  check(r.n === 30 && o.magw.wk === 'magw' && Math.abs(o.magw.mag / o.none.mag - 2) < 1e-6 && Math.abs(o.magw.hp / o.none.hp - 1.1) < 0.01, 'magnet week');
   check(o.petw.wk === 'petw' && o.petw.px === 2 && o.none.px === 1 && Math.abs(o.petw.dmg / o.none.dmg - 1.1) < 0.01, 'pet week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

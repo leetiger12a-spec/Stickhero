@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       G.xp = 0; G.gems.length = 0; G.gems.push({ x: p.x + 2, y: p.y, v: 10, bob: 0, age: 0, pull: true }); await new Promise(q => setTimeout(q, 300));
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, gold: e.gold, star, xp: G.xp }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 28 && o.dexw.wk === 'dexw' && o.dexw.star === o.none.star * 2 && o.none.star === 50 && Math.abs(o.dexw.hp / o.none.hp - 1.1) < 0.01, 'dex week');
+  check(r.n === 30 && o.dexw.wk === 'dexw' && o.dexw.star === o.none.star * 2 && o.none.star === 50 && Math.abs(o.dexw.hp / o.none.hp - 1.1) < 0.01, 'dex week');
   check(o.festw.wk === 'festw' && o.festw.gold === Math.ceil(o.none.gold * 1.3) && o.festw.xp === Math.ceil(o.none.xp * 1.3) && Math.abs(o.festw.hp / o.none.hp - 1.15) < 0.01 && Math.abs(o.festw.dmg / o.none.dmg - 1.15) < 0.01, 'festival week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
