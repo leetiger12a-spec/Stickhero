@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(() => { const G = SH.G; G.nextBoss = 999; G.quests = [{ id: 'orbq', goal: 2, prog: 0, done: false }];
     for (let i = 0; i < 2; i++) { const e = makeEnemy('grunt', G.p.x + 100, G.p.y); G.enemies.push(e); G.hitSrc = 'orb'; hurtEnemy(e, 1e9, 1, 0, 0); G.hitSrc = null; }
     const rows = statRows().map(r => r.join(':')); return { q: G.quests[0].done, wk: (ST.wk || {}).orb || 0, ach: ['sunorb', 'orb300'].map(k => ACH.find(a => a.id === k).p()[1]).join(), row: rows.some(t => t.includes('불꽃 구슬 처치') && t.endsWith(':2')), n: ACH.length }; });
-  console.log(JSON.stringify(r)); check(r.q && r.wk === 2 && r.ach === '1,300' && r.row && r.n === 120, 'orb quest/ach/stat');
+  console.log(JSON.stringify(r)); check(r.q && r.wk === 2 && r.ach === '1,300' && r.row && r.n === 123, 'orb quest/ach/stat');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
