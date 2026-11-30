@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.spd = 0; B.dmg = 0; const d0 = bossDark(); B.hp = B.maxHp * 0.4; await new Promise(q => setTimeout(q, 300)); const d1 = bossDark(); window.__dk = d1;
     return { th: !!B.darkB, d0, d1, told: !!B.darkTold, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && !r.d0 && r.d1 && r.told && r.mods === 17, 'dark body'); await page.waitForTimeout(2600); await page.screenshot({ path: `${OUT}/b494_dark.png` });
+  console.log(JSON.stringify(r)); check(r.th && !r.d0 && r.d1 && r.told && r.mods === 18, 'dark body'); await page.waitForTimeout(2600); await page.screenshot({ path: `${OUT}/b494_dark.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
