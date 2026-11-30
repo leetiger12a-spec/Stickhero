@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', G.p.x + 70, G.p.y); makeElite(e, 'quake'); e.spd = 0; e.hp = e.maxHp = 1e9; e.eT = 0; G.enemies.push(e); G.hazards.length = 0; G.p.inv = 0;
     await new Promise(q => setTimeout(q, 150)); const hz = G.hazards.filter(h => h.quake).length; const hp0 = G.p.hp; await new Promise(q => setTimeout(q, 1200)); const hurt = G.p.hp < hp0;
     e.hp = 0; killEnemy(e); return { hz, hurt, st: ST.quakeElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.st >= 1 && r.kinds === 22, 'quake elite');
+  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.st >= 1 && r.kinds === 23, 'quake elite');
   await page.evaluate(() => { const G = SH.G, e = makeEnemy('grunt', G.p.x + 70, G.p.y - 40); makeElite(e, 'quake'); e.spd = 0; e.eT = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); }); await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/b443_quake.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
