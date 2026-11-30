@@ -569,3 +569,26 @@ GRID RULES (strict):
 BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no shadows on the ground, no sticker border, no text, no letters, no numbers, no watermark.
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
+
+### 🔥 불꽃 구슬 제미나이용 — 위 ChatGPT용에서 "Wide landscape image (3:2)." 빼고 GEMINI CORNER 문단(오른쪽 아래 ✦ 피하기) + 선 굵게·색 진하게 문장 추가, 4번 칸은 위·왼쪽으로 붙임
+```
+TASK: one game ITEM SPRITE SHEET with exactly 4 separate items arranged in a grid of 2 columns x 2 rows, read left to right, top row first.
+
+LAYOUT (very important): leave a big EMPTY pure white margin along the BOTTOM edge (the bottom 12% of the image height) and along the RIGHT edge (the right 10% of the image width). The BOTTOM-RIGHT CORNER of the image (the right 20% of the width x the bottom 20% of the height) must be COMPLETELY EMPTY white, with no part of any item in it. Item 4 sits toward the top-left part of its quarter.
+
+STYLE: the same bright cartoon game-icon style as the attached images (image 1 = the art style, image 2 = the existing weapon icons this new weapon must match): EXTRA THICK bold black outlines, very saturated bright clean colors (not dull, not muddy), cel shading with soft highlights, a little sparkle glow, chunky cute proportions. Each item is drawn as a standalone game icon, seen slightly from the front, NOT inside a frame or badge.
+
+ITEMS:
+1. (top-left) FIRE ORB SCEPTER weapon: a short magic scepter with a wooden handle and gold rings, topped by three curved gold claws holding a round glowing orange-red orb with swirling little flames inside it. Scepter tilted about 30 degrees, handle at the bottom-left, the same size and angle as the staffs in image 2.
+2. (top-right) EVOLVED SUN ORB SCEPTER: the same scepter shape but bigger and more powerful: gold handle with small red rubies, the claws hold a bright white-gold orb with blue-white sun flames and short sunburst rays around it. Same tilt as item 1.
+3. (bottom-left) FIREBALL: a small round cartoon fireball, bright orange and yellow, with a curly flame tail trailing to the LEFT (the ball is moving to the right). Simple and cute.
+4. (bottom-right) BLUE SUN FIREBALL: a bigger fireball with a white-hot center and blue-white flames, tiny gold sparks, flame tail trailing to the LEFT. About 1.3 times bigger than item 3.
+
+GRID RULES (strict):
+- Exactly 4 items, each in its own quarter of the image, each filling about 55% of its quarter.
+- VERY WIDE empty white gaps between the items; no item may touch or come near another.
+- No labels, no numbers, no text.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no shadows on the ground, no sticker border, no text, no letters, no numbers, no watermark.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
