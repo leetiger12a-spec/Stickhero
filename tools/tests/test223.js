@@ -14,7 +14,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.evaluate(() => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.t = 99; }); await page.waitForTimeout(1500);
   const r = await page.evaluate(() => { const B = SH.G.boss; if (SH.G.intro) endIntro(); return B && { name: B.name, d: B.dboss }; });
   console.log(JSON.stringify(T), JSON.stringify(r)); check(r && r.d, 'daily boss spawned');
-  const bk0 = await page.evaluate(() => bankGold()); await page.evaluate(() => hurtEnemy(SH.G.boss, 1e12, 0, 1, 0)); await page.waitForTimeout(400);
+  const bk0 = await page.evaluate(() => { ST.bmk = Object.fromEntries(DBOSS_MOD.map((_, i) => [i, 50])); { const mm = readJSON(META_KEY) || {}; mm.ach = mm.ach || {}; mm.ach.bmoddex = true; writeJSON(META_KEY, mm); } return bankGold(); }); await page.evaluate(() => hurtEnemy(SH.G.boss, 1e12, 0, 1, 0));   /* Build 520: 특기 도감 별 보상이 끼지 않게 (이미 많이 이긴 것으로) */ await page.waitForTimeout(400);
   const w = await page.evaluate(() => ({ bank: bankGold(), chests: (SH.G.chests || []).length, n: ST.dbossWins })); console.log(bk0, JSON.stringify(w));
   check(w.bank === bk0 + 400 && w.chests >= 1 && w.n === 1, 'reward');
   await page.evaluate(() => { SH.returnBase(true); SH.openMap(); }); await page.click('#bTower'); await page.waitForTimeout(200); await page.evaluate(() => { window.towerTab = 'boss'; towerCard(); });
