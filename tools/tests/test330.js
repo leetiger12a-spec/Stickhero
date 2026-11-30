@@ -9,7 +9,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(800); await page.click('#bStart'); await page.waitForTimeout(400);
   const r = await page.evaluate(async () => { window.__towerRule = 'bomb'; SH.tower(12); const G = SH.G; G.p.hp = G.p.maxHp = 1e6; const e = makeEnemy('grunt', G.p.x + 60, G.p.y - 60); G.enemies.push(e); G.hazards.length = 0; killEnemy(e);
     const hz = G.hazards.filter(h => h.boomw).length; const g0 = G.gold; G.enemies.length = 0; G.hazards.length = 0; stageClear(G.p.x, G.p.y); return { rule: G.st.rule, boom: !!e.boomw, hz, prize: G.gold - g0, n: Object.keys(TOWER_RULES).length, name: G.st.def.name }; });
-  console.log(JSON.stringify(r)); check(r.rule === 'bomb' && r.boom && r.hz === 1 && r.prize === Math.round((15 + 12 * 6) * 1.5) && r.n === 10 && r.name.includes('💣'), 'bomb floor');
+  console.log(JSON.stringify(r)); check(r.rule === 'bomb' && r.boom && r.hz === 1 && r.prize === Math.round((15 + 12 * 6) * 1.5) && r.n === 11 && r.name.includes('💣'), 'bomb floor');
   await page.evaluate(() => { window.__towerRule = 'bomb'; SH.tower(12); const G = SH.G; G.p.hp = G.p.maxHp = 1e6; for (let k = 0; k < 4; k++) { const e = makeEnemy('grunt', G.p.x + rand(-120, 120), G.p.y - rand(60, 200)); G.enemies.push(e); killEnemy(e); } });
   await page.waitForTimeout(300); await page.screenshot({ path: `${OUT}/b451_bomb.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);

@@ -9,7 +9,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const R = Math.random; Math.random = () => 0.5; window.__towerRule = null; SH.tower(12); const s0 = makeEnemy('grunt', 0, 0).spd; window.__towerRule = 'frost'; SH.tower(12); const G = SH.G, p = G.p; const s1 = makeEnemy('grunt', 0, 0).spd; Math.random = R;
     p.hp = p.maxHp = 1e6; p.slowT = 0; p.inv = 0; hurtPlayer(1); const slow = p.slowT > 0.9; const g0 = G.gold; G.enemies.length = 0; stageClear(p.x, p.y);
     return { rule: G.st.rule, ratio: s1 / s0, slow, prize: G.gold - g0, n: Object.keys(TOWER_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.rule === 'frost' && Math.abs(r.ratio - 0.85) < 0.01 && r.slow && r.prize === Math.round((15 + 12 * 6) * 1.4) && r.n === 10, 'frost floor');
+  console.log(JSON.stringify(r)); check(r.rule === 'frost' && Math.abs(r.ratio - 0.85) < 0.01 && r.slow && r.prize === Math.round((15 + 12 * 6) * 1.4) && r.n === 11, 'frost floor');
   await page.evaluate(() => { window.__towerRule = 'frost'; SH.tower(12); SH.G.p.hp = SH.G.p.maxHp = 1e6; }); await page.waitForTimeout(2200); await page.screenshot({ path: `${OUT}/b476_frost.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
