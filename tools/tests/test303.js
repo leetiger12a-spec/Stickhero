@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.p.x = B.x + 180; G.p.y = B.y; const d0 = Math.hypot(G.p.x - B.x, G.p.y - B.y); await new Promise(q => setTimeout(q, 600)); const d1 = Math.hypot(G.p.x - B.x, G.p.y - B.y);
     G.p.x = B.x + 400; await new Promise(q => setTimeout(q, 400)); const far = Math.abs(G.p.x - (B.x + 400)) < 2;
     return { whirl: !!B.whirlB, pulled: d1 < d0 - 10, far, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.whirl && r.pulled && r.far && r.mods === 18, 'whirl body');
+  console.log(JSON.stringify(r)); check(r.whirl && r.pulled && r.far && r.mods === 19, 'whirl body');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
