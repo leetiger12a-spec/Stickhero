@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   });
   await page.screenshot({ path: `${OUT}/b483_twin.png` });
   const r2 = await page.evaluate(() => { const G = SH.G, e = G.enemies.find(x => x.twinA), o = e.twin, s0 = o.spd, d0 = o.dmg; hurtEnemy(e, 1e12, 0, 1, 0); return { rage: o.twinRage, spd: o.spd / s0, dmg: o.dmg / d0, st: ST.twinElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n === 2 && r.linked, 'twin pair'); check(r2.rage && Math.abs(r2.spd - 1.8) < 0.01 && Math.abs(r2.dmg - 1.5) < 0.01 && r2.st === 1 && r2.kinds === 20, 'twin rage');
+  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n === 2 && r.linked, 'twin pair'); check(r2.rage && Math.abs(r2.spd - 1.8) < 0.01 && Math.abs(r2.dmg - 1.5) < 0.01 && r2.st === 1 && r2.kinds === 21, 'twin rage');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
