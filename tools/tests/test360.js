@@ -1,4 +1,4 @@
-// Build 487: 퀘스트 3종 — ❄ 서리 웨이브 · 👯 쌍둥이 정예 2마리 · 🐱 쓰러진 동료 일으키기
+// Build 487·489(업적 3개): 퀘스트 3종 — ❄ 서리 웨이브 · 👯 쌍둥이 정예 2마리 · 🐱 쓰러진 동료 일으키기
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -12,5 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'frostw'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q = await page.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done)); console.log(q.join(' ')); check(q.every(x => x.endsWith(':true')), 'quests 487');
+  const ac = await page.evaluate(() => ['elitedex', 'twin10', 'frostw5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '20,10,5|117', 'ach 489');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
