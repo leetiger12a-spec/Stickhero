@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     return { g0, g1, n, hurt, rules: Object.keys(ARENA_RULES).length }; });
   await page.screenshot({ path: `${OUT}/b464_bolt.png` });
   const r2 = await page.evaluate(async () => { const G = SH.G; G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400)); return { st: ST.boltWaves || 0, gone: G.st.bolts === null }; });
-  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n >= 1 && r.hurt && r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 17, 'bolt wave'); check(r2.st === 1 && r2.gone, 'bolt wave end');
+  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n >= 1 && r.hurt && r.g1 === Math.ceil(r.g0 * 1.5) && r.rules === 18, 'bolt wave'); check(r2.st === 1 && r2.gone, 'bolt wave end');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

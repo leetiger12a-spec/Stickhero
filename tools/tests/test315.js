@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arenaRule = 'skelw'; G.enemies = []; G.st.acc = 5; await new Promise(q => setTimeout(q, 500));
     const types = [...new Set(G.enemies.map(e => e.type))]; const e = G.enemies[0]; G.enemies = [e]; killEnemy(e); const r1 = G.enemies.filter(x => !x.dead && x.revived).length; const rv = G.enemies.find(x => x.revived); killEnemy(rv); const r2 = G.enemies.filter(x => !x.dead).length;
     return { types, r1, r2, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.types.join() === 'e_skel' && r.r1 === 1 && r.r2 === 0 && r.rules === 17, 'skel wave');
+  console.log(JSON.stringify(r)); check(r.types.join() === 'e_skel' && r.r1 === 1 && r.r2 === 0 && r.rules === 18, 'skel wave');
   await page.screenshot({ path: `${OUT}/b432_skel.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
