@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     e.hp = 1; hurtEnemy(e, 10, 0, 1, 0); await new Promise(q => setTimeout(q, 100)); const back = G.gold - g1;
     const t = makeEnemy('grunt', p.x + 10, p.y); makeElite(t, 'thief'); t.hp = t.maxHp = 1e9; t.awake = true; G.enemies.push(t); await new Promise(q => setTimeout(q, 300)); t.runT = 9; t.x = p.x + 600; await new Promise(q => setTimeout(q, 200));
     return { stole, lost: 500 - g1, ran: d1 > d0 + 20, back, escaped: t.dead && t.gone && !G.enemies.includes(t), st: ST.thiefElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.stole > 0 && r.lost === r.stole && r.ran && r.back === r.stole * 2 && r.escaped && r.st === 1 && r.kinds === 21, 'thief elite');
+  console.log(JSON.stringify(r)); check(r.stole > 0 && r.lost === r.stole && r.ran && r.back === r.stole * 2 && r.escaped && r.st === 1 && r.kinds === 22, 'thief elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

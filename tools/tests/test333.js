@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', G.p.x + 70, G.p.y); makeElite(e, 'slowa'); e.spd = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); G.p.slowT = 0;
     await new Promise(q => setTimeout(q, 150)); const near = G.p.slowT > 0; e.x = G.p.x + 400; await new Promise(q => setTimeout(q, 500)); const far = G.p.slowT > 0;
     e.hp = 0; killEnemy(e); return { near, far, st: ST.slowElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.near && !r.far && r.st >= 1 && r.kinds === 21, 'slow elite');
+  console.log(JSON.stringify(r)); check(r.near && !r.far && r.st >= 1 && r.kinds === 22, 'slow elite');
   await page.evaluate(() => { const G = SH.G, e = makeEnemy('grunt', G.p.x + 70, G.p.y - 40); makeElite(e, 'slowa'); e.spd = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); }); await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/b454_slow.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);

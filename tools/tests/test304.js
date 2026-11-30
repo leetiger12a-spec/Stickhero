@@ -15,7 +15,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     await new Promise(q => setTimeout(q, 1000)); const d1 = Math.hypot(o.x - e.x, o.y - e.y);
     const ac = ['snoww5', 'whirlw5', 'whirlel10'].map(k => { const A = ACH.find(a => a.id === k); return A ? A.p()[1] : 0; }); return { ac, tor: !!tor, pulled: d1 < d0 - 5, hurt: o.hp < o.maxHp, fan: ((ST.wk || {}).fan || 0) - fk0, kinds: Object.keys(ELITE_K).length, st: ST.whirlElites };
   });
-  console.log(JSON.stringify(r)); check(r.ac.join() === '5,5,10' && r.tor && r.pulled && r.hurt && r.fan === 0 && r.kinds === 21 && r.st >= 1, 'whirl elite');
+  console.log(JSON.stringify(r)); check(r.ac.join() === '5,5,10' && r.tor && r.pulled && r.hurt && r.fan === 0 && r.kinds === 22 && r.st >= 1, 'whirl elite');
   await page.waitForTimeout(200); await page.screenshot({ path: `${OUT}/b411_whirlelite.png`, clip: { x: 60, y: 260, width: 300, height: 220 } });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
