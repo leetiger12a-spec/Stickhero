@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const R = Math.random; Math.random = () => 0.5; const e = makeEnemy('grunt', 0, 0); Math.random = R; recalcStats(); const mh = p.maxHp; G.dashCd = 0; p.ax = 1; p.ay = 0; doDash(); const cd = G.dashCd;
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, mh, cd }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 46 && o.toughw.wk === 'toughw' && o.toughw.mh === Math.round(o.none.mh * 1.3) && Math.abs(o.toughw.dmg / o.none.dmg - 1.2) < 0.01, 'tough week');
+  check(r.n === 48 && o.toughw.wk === 'toughw' && o.toughw.mh === Math.round(o.none.mh * 1.3) && Math.abs(o.toughw.dmg / o.none.dmg - 1.2) < 0.01, 'tough week');
   check(o.rollw.wk === 'rollw' && o.none.cd > 0 && Math.abs(o.rollw.cd / o.none.cd - 0.5) < 0.01 && Math.abs(o.rollw.ehp / o.none.ehp - 1.1) < 0.01, 'roll week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

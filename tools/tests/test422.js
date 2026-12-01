@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       window.__popP = 1; const a = makeEnemy('grunt', p.x + 200, p.y), c = makeEnemy('grunt', p.x + 240, p.y); a.hp = a.maxHp = c.hp = c.maxHp = 100; G.enemies.push(a, c); G.hitSrc = null; hurtEnemy(a, 1e6, 0, 0, 0); window.__popP = undefined;
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, lost, cHp: c.hp }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 46 && o.skyw.wk === 'skyw' && o.skyw.lost * 2 === o.none.lost && o.none.lost > 0 && Math.abs(o.skyw.ehp / o.none.ehp - 1.1) < 0.01, 'sky week');
+  check(r.n === 48 && o.skyw.wk === 'skyw' && o.skyw.lost * 2 === o.none.lost && o.none.lost > 0 && Math.abs(o.skyw.ehp / o.none.ehp - 1.1) < 0.01, 'sky week');
   check(o.popw.wk === 'popw' && o.popw.cHp <= 50 && o.none.cHp === 100 && Math.abs(o.popw.dmg / o.none.dmg - 1.1) < 0.01, 'pop week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const R = Math.random; Math.random = () => 0.5; const e = makeEnemy('grunt', 0, 0); Math.random = R; let c = 0; for (let i = 0; i < 2000; i++) { const t = makeEnemy('grunt', 0, 0); t.hp = t.maxHp = 1e6; hurtEnemy(t, 10, 0, 0, 0); if (1e6 - t.hp > 10.5) c++; }
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, crit: c / 2000, need: xpNeed(5) }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 46 && o.critw.crit > 0.2 && o.critw.crit < 0.3 && o.none.crit > 0.06 && o.none.crit < 0.14 && Math.abs(o.critw.hp / o.none.hp - 1.15) < 0.01, 'crit week');
+  check(r.n === 48 && o.critw.crit > 0.2 && o.critw.crit < 0.3 && o.none.crit > 0.06 && o.none.crit < 0.14 && Math.abs(o.critw.hp / o.none.hp - 1.15) < 0.01, 'crit week');
   check(o.lvlw.need === Math.floor((5 + 20 + Math.pow(5, 1.6)) * 0.8) && Math.abs(o.lvlw.dmg / o.none.dmg - 1.15) < 0.01, 'level week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

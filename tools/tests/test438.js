@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       G.combo = 0; G.comboT = 0; const g0 = G.gold; for (let i = 0; i < 10; i++) addCombo(); const cg = G.gold - g0, ct = G.comboT;
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, aHp, cg, ct }; } return { out, n: WEEKLY.length, lz: ST.lvlZaps || 0 }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 46 && o.zapw.wk === 'zapw' && o.zapw.aHp <= 500 && o.none.aHp === 1000 && r.lz >= 1 && Math.abs(o.zapw.ehp / o.none.ehp - 1.1) < 0.01, 'zap week');
+  check(r.n === 48 && o.zapw.wk === 'zapw' && o.zapw.aHp <= 500 && o.none.aHp === 1000 && r.lz >= 1 && Math.abs(o.zapw.ehp / o.none.ehp - 1.1) < 0.01, 'zap week');
   check(o.combow.wk === 'combow' && o.combow.cg === 2 * o.none.cg && o.none.cg === 10 && o.combow.ct === 3.5 && o.none.ct === 2.5 && Math.abs(o.combow.dmg / o.none.dmg - 1.1) < 0.01, 'combo week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const a = makeEnemy('grunt', p.x + 40, p.y); a.hp = a.maxHp = 1000; a.spd = 0; a.dmg = 0; G.enemies.push(a); p.maxHp = p.hp = 1000; p.inv = 0; hurtPlayer(10);
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, sl, vn, aHp: a.hp }; } return { out, n: WEEKLY.length, tb: ST.thornBacks || 0 }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 46 && o.antiw.wk === 'antiw' && o.antiw.sl === 1 && o.none.sl === 2 && o.antiw.vn === 1.5 && o.none.vn === 3 && Math.abs(o.antiw.ehp / o.none.ehp - 1.1) < 0.01, 'anti week');
+  check(r.n === 48 && o.antiw.wk === 'antiw' && o.antiw.sl === 1 && o.none.sl === 2 && o.antiw.vn === 1.5 && o.none.vn === 3 && Math.abs(o.antiw.ehp / o.none.ehp - 1.1) < 0.01, 'anti week');
   check(o.thornw.wk === 'thornw' && o.thornw.aHp === 970 && o.none.aHp === 1000 && r.tb === 1 && Math.abs(o.thornw.dmg / o.none.dmg - 1.15) < 0.01, 'thorn week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
