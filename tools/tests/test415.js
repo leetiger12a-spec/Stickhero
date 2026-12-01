@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(() => { ST.rk = {}; window.__towerRule = 'gem'; SH.tower(12); const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.enemies.length = 0; stageClear(G.p.x, G.p.y);
     renderDex(); const els = [...document.querySelectorAll('#dexList .dex.trule')], g = els.find(d => d.dataset.k === 'gem'), o = els.find(d => d.dataset.k === 'bolt');
     return { n: els.length, total: Object.keys(TOWER_RULES).length, g: g.textContent, off: o.classList.contains('off'), nd: (G.newDex || []).join() }; });
-  console.log(JSON.stringify(r)); check(r.n === r.total && r.total === 19 && r.g.includes('보석 층') && r.g.includes('1번 깸') && r.g.includes('×1.3') && r.off && r.nd.includes('보석 층'), 'tower rule dex');
+  console.log(JSON.stringify(r)); check(r.n === r.total && r.total === 20 && r.g.includes('보석 층') && r.g.includes('1번 깸') && r.g.includes('×1.3') && r.off && r.nd.includes('보석 층'), 'tower rule dex');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

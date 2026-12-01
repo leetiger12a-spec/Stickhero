@@ -8,6 +8,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(800); await page.click('#bStart'); await page.waitForTimeout(400);
   const r = await page.evaluate(() => { window.__towerRule = null; SH.tower(12); const t0 = SH.G.st.timer; window.__towerRule = 'long'; SH.tower(12); const G = SH.G; G.p.hp = G.p.maxHp = 1e9; const t1 = G.st.timer;
     const g0 = G.gold; G.enemies.length = 0; stageClear(G.p.x, G.p.y); return { rule: G.st.rule, t0, t1, prize: G.gold - g0, n: Object.keys(TOWER_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.rule === 'long' && r.t1 === Math.round(r.t0 * 1.5) && r.prize === Math.round((15 + 12 * 6) * 1.7) && r.n === 19, 'long floor');
+  console.log(JSON.stringify(r)); check(r.rule === 'long' && r.t1 === Math.round(r.t0 * 1.5) && r.prize === Math.round((15 + 12 * 6) * 1.7) && r.n === 20, 'long floor');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
