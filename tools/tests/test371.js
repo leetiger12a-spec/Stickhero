@@ -13,6 +13,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const R2 = Math.random; Math.random = () => 0.99; const h0 = e.hp; hurtEnemy(e, 100, 0, 1, 0); const d1 = h0 - e.hp; Math.random = R2;
     G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     return { still, sleepF: !!f.sleep, d1, woke: !e.sleep, st: ST.sleepWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.still && !r.sleepF && r.d1 === 200 && r.woke && r.st === 1 && r.rules === 22, 'sleep wave');
+  console.log(JSON.stringify(r)); check(r.still && !r.sleepF && r.d1 === 200 && r.woke && r.st === 1 && r.rules === 23, 'sleep wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
