@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       G.st.arena = 1; G.st.arenaRule = null; const ae = makeEnemy('grunt', 0, 0);
       out[w || 'none'] = { wk: G.weekly, bhp: base.maxHp, thp: te.maxHp, tp, adm: ae.dmg, ap: arenaPrize(4) }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 32 && o.climbw.wk === 'climbw' && o.climbw.tp === Math.round(o.none.tp * 1.5) && Math.abs(o.climbw.thp / o.none.thp - 1.2) < 0.01 && o.climbw.bhp === o.none.bhp && o.climbw.ap === o.none.ap, 'climb week');
+  check(r.n === 34 && o.climbw.wk === 'climbw' && o.climbw.tp === Math.round(o.none.tp * 1.5) && Math.abs(o.climbw.thp / o.none.thp - 1.2) < 0.01 && o.climbw.bhp === o.none.bhp && o.climbw.ap === o.none.ap, 'climb week');
   check(o.colw.wk === 'colw' && o.colw.ap === Math.round(o.none.ap * 1.5) && Math.abs(o.colw.adm / o.none.adm - 1.15) < 0.01 && o.colw.tp === o.none.tp, 'colosseum week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
