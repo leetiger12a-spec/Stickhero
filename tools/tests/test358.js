@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.gems.length = 0; G.xp = 0; G.gems.push({ x: p.x + 5, y: p.y, v: 10, bob: 0, age: 0, pull: true }); await new Promise(q => setTimeout(q, 500)); return { xp: G.xp, d, rule: G.st.rule }; }, rule);
   const a = await gain(null), g = await gain('gem');
   const pr = await page.evaluate(() => { const G = SH.G, g0 = G.gold; G.enemies.length = 0; stageClear(G.p.x, G.p.y); return { prize: G.gold - g0, n: Object.keys(TOWER_RULES).length }; });
-  console.log(JSON.stringify(a), JSON.stringify(g), JSON.stringify(pr)); check(g.rule === 'gem' && g.xp === a.xp * 2 && a.xp > 0 && Math.abs(g.d / a.d - 1.2) < 0.01 && pr.prize === Math.round((15 + 12 * 6) * 1.3) && pr.n === 13, 'gem floor');
+  console.log(JSON.stringify(a), JSON.stringify(g), JSON.stringify(pr)); check(g.rule === 'gem' && g.xp === a.xp * 2 && a.xp > 0 && Math.abs(g.d / a.d - 1.2) < 0.01 && pr.prize === Math.round((15 + 12 * 6) * 1.3) && pr.n === 14, 'gem floor');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
