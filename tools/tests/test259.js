@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; const n0 = G.enemies.filter(e => e.mirror).length;
     B.hp = B.maxHp * 0.45; await new Promise(q => setTimeout(q, 250)); const n1 = G.enemies.filter(e => e.mirror && !e.dead).length; B.hp = B.maxHp * 0.3; await new Promise(q => setTimeout(q, 250));
     const n2 = G.enemies.filter(e => e.mirror).length; const c = G.enemies.find(e => e.mirror); G.cam.x = c.x; G.cam.y = c.y; return { clone: !!B.clone, n0, n1, n2, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.clone && r.n0 === 0 && r.n1 === 2 && r.n2 <= 2 && r.mods === 20, 'dboss clones');
+  console.log(JSON.stringify(r)); check(r.clone && r.n0 === 0 && r.n1 === 2 && r.n2 <= 2 && r.mods === 21, 'dboss clones');
   await page.waitForTimeout(150); await page.screenshot({ path: `${OUT}/b343_clone.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

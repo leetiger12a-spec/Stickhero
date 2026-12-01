@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.hp = B.maxHp * 0.5; B.hurtAt = G.t - 5; await new Promise(q => setTimeout(q, 600)); const up = B.hp > B.maxHp * 0.505; const h1 = B.hp; hurtEnemy(B, 1, B.x, B.y, 0); const h2 = B.hp; await new Promise(q => setTimeout(q, 500)); const still = B.hp <= h2 + 1;
     return { th: !!B.regenB, up, still, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.up && r.still && r.mods === 20, 'regen body'); await page.screenshot({ path: `${OUT}/b444_regen.png` });
+  console.log(JSON.stringify(r)); check(r.th && r.up && r.still && r.mods === 21, 'regen body'); await page.screenshot({ path: `${OUT}/b444_regen.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

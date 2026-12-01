@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.x = G.p.x; B.y = G.p.y - 300; G.p.inv = 0; const d0 = Math.hypot(B.x - G.p.x, B.y - G.p.y); B.pullT = 0.05; await new Promise(q => setTimeout(q, 200)); const d1 = Math.hypot(B.x - G.p.x, B.y - G.p.y); G.p.inv = 5; B.pullT = 0.05; await new Promise(q => setTimeout(q, 200)); const d2 = Math.hypot(B.x - G.p.x, B.y - G.p.y);
     return { th: !!B.pullB, d0, d1, d2, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.d1 < r.d0 - 80 && Math.abs(r.d2 - r.d1) < 30 && r.mods === 20, 'pull body');
+  console.log(JSON.stringify(r)); check(r.th && r.d1 < r.d0 - 80 && Math.abs(r.d2 - r.d1) < 30 && r.mods === 21, 'pull body');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
