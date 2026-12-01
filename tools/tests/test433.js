@@ -1,4 +1,4 @@
-// Build 582: 🪨 돌갑옷 정예 — 처음 5번은 피해 40%, 5번째에 갑옷이 깨지고(기록) 그 뒤는 보통, 정예 30종
+// Build 582: 🪨 돌갑옷 정예 — 처음 5번은 피해 40%, 5번째에 갑옷이 깨지고(기록) 그 뒤는 보통, 정예 31종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const R = Math.random; Math.random = () => 0.9; const e = makeEnemy('grunt', p.x + 300, p.y); makeElite(e, 'armor'); e.hp = e.maxHp = 1e6; G.enemies.push(e); const L = [];
     for (let i = 0; i < 7; i++) { const h = e.hp; G.hitSrc = null; hurtEnemy(e, 100, 0, 0, 0); L.push(Math.round(h - e.hp)); } Math.random = R;
     G.hitSrc = null; hurtEnemy(e, 1e12, 0, 0, 0); return { L, br: ST.armorBreaks || 0, st: ST.armorElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.L.join() === '40,40,40,40,40,100,100' && r.br === 1 && r.st === 1 && r.kinds === 30, 'armor elite');
+  console.log(JSON.stringify(r)); check(r.L.join() === '40,40,40,40,40,100,100' && r.br === 1 && r.st === 1 && r.kinds === 31, 'armor elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(' -', e)); process.exit(errors.length ? 1 : 0);
 })();

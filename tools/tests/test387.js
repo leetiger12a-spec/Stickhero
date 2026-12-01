@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', p.x + 150, p.y); makeElite(e, 'reflect'); e.hp = e.maxHp = 1e9; e.dmg = 50; G.enemies.push(e); p.inv = 0;
     hurtEnemy(e, 100, 0, 1, 0); const lost1 = 1e6 - p.hp; p.inv = 0; hurtEnemy(e, 100, 0, 1, 0); const lost2 = 1e6 - p.hp; hurtEnemy(e, 1e12, 0, 1, 0);
     return { lost1, lost2, st: ST.reflectElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check((r.lost1 === 30 || r.lost1 === 60) && r.lost2 === r.lost1 && r.st === 1 && r.kinds === 30, 'reflect elite');
+  console.log(JSON.stringify(r)); check((r.lost1 === 30 || r.lost1 === 60) && r.lost2 === r.lost1 && r.st === 1 && r.kinds === 31, 'reflect elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G, p = G.p; G.nextBoss = 999; G.spawnAcc = -1e9; G.enemies = []; p.hp = p.maxHp = 1e9; G.weapons = {}; G.timers = {}; G.allies = []; G.need = 1e9; G.hazards.length = 0;
     const e = makeEnemy('grunt', p.x + 60, p.y); makeElite(e, 'boom'); e.hp = e.maxHp = 1e9; e.dmg = 10; G.enemies.push(e); await new Promise(q => setTimeout(q, 200)); const fuse = e.fuse > 0, hz = G.hazards.filter(h => h.kami).length;
     p.inv = 0; const h0 = p.hp; await new Promise(q => setTimeout(q, 1300)); return { fuse, hz, dead: e.dead, hurt: p.hp < h0, st: ST.boomElites || 0, kb: ST.kamiBooms || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.fuse && r.hz === 1 && r.dead && r.hurt && r.st === 1 && r.kb === 1 && r.kinds === 30, 'kamikaze elite');
+  console.log(JSON.stringify(r)); check(r.fuse && r.hz === 1 && r.dead && r.hurt && r.st === 1 && r.kb === 1 && r.kinds === 31, 'kamikaze elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

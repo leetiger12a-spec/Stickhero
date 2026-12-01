@@ -10,8 +10,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let i = 0; i < 10; i++) { const e = makeEnemy('grunt', p.x + 200, p.y); makeElite(e, 'quake'); G.enemies.push(e); hurtEnemy(e, 1e12, 0, 1, 0); }
     const t = makeEnemy('grunt', p.x + 200, p.y); makeElite(t, 'thief'); G.enemies.push(t); hurtEnemy(t, 1e12, 0, 1, 0);
     renderDex(); const els = [...document.querySelectorAll('#dexList .dex.elite')]; const q = els.find(d => d.dataset.k === 'quake'), th = els.find(d => d.dataset.k === 'thief'), sh = els.find(d => d.dataset.k === 'shield');
-    return { n: els.length, q: q.textContent, qs: q.querySelector('.stars').childNodes[0].textContent, th: th.textContent, sh: sh.textContent, off: sh.classList.contains('off'), head: [...document.querySelectorAll('#dexList .dexH')].some(h => h.textContent.includes('정예 30종')) }; });
-  console.log(JSON.stringify(r)); check(r.n === 30 && r.head && r.q.includes('지진 정예') && r.q.includes('10마리') && r.qs === '★★' && r.th.includes('1마리') && r.sh.includes('???') && r.off, 'elite dex');
+    return { n: els.length, q: q.textContent, qs: q.querySelector('.stars').childNodes[0].textContent, th: th.textContent, sh: sh.textContent, off: sh.classList.contains('off'), head: [...document.querySelectorAll('#dexList .dexH')].some(h => h.textContent.includes('정예 31종')) }; });
+  console.log(JSON.stringify(r)); check(r.n === 31 && r.head && r.q.includes('지진 정예') && r.q.includes('10마리') && r.qs === '★★' && r.th.includes('1마리') && r.sh.includes('???') && r.off, 'elite dex');
   await page.evaluate(() => { showOv('ovDex'); const el = document.querySelector('#dexList .dex.elite'); el.scrollIntoView(); }).catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${OUT}/b481_dex.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
