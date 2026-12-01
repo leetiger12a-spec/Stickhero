@@ -15,6 +15,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     await new Promise(q => setTimeout(q, 200)); const again = G.enemies.filter(e => e.capt && !e.dead).length;
     G.st.captFor = 0; G.st.timer = ARENA_T - 2; await new Promise(q => setTimeout(q, 300)); const c2 = G.enemies.find(e => e.capt && !e.dead); G.chests = []; G.st.nextRule = null; G.st.timer = 0.01; await new Promise(q => setTimeout(q, 300));
     return { ...got, again, esc: !!c2 && (G.chests || []).filter(h => !h.small).length === 0 && !c2.capt }; });
-  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n1 === 1 && r.big && r.rules === 20, 'captain spawns'); check(r2.chest >= 1 && r2.gold >= 60 && r2.st >= 1 && r2.again === 0, 'captain reward'); check(r2.esc, 'captain escapes');
+  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.n1 === 1 && r.big && r.rules === 21, 'captain spawns'); check(r2.chest >= 1 && r2.gold >= 60 && r2.st >= 1 && r2.again === 0, 'captain reward'); check(r2.esc, 'captain escapes');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
