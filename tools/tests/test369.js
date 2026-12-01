@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.evaluate(() => { const d = document.getElementById('dexCard'); if (d) d.classList.remove('show'); }); await page.waitForTimeout(200); await page.screenshot({ path: `${OUT}/b500_mail.png` });
   await page.click('#bMail', { force: true }); await page.waitForTimeout(300);
   const r = await page.evaluate(() => ({ bank: bankGold(), cfx: document.querySelectorAll('.cfx').length }));
-  console.log(JSON.stringify(a), JSON.stringify(r)); check(a.b >= 500 && a.txt.includes('500번째') && a.txt.includes('1500') && a.g499 === 1500 && a.g296 === 1500 && a.g500 === 100, 'mail 500');
+  console.log(JSON.stringify(a), JSON.stringify(r)); check(a.b >= 600 && a.txt.includes('600번째') && a.txt.includes('2000') && a.g499 === 2000 && a.g296 === 2000 && a.g500 === 2000, 'mail 600')   /* Build 600: 600을 함께 넘으면 큰 쪽(2000) */;
   check(r.bank >= 1500 && r.cfx > 10, 'gift 1500 + confetti');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
