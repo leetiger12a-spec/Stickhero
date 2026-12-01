@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       p.maxHp = 100; p.hp = 10; p.inv = 0; hurtPlayer(50); const d1 = p.dead, hp1 = p.hp; p.inv = 0; hurtPlayer(500); const d2 = p.dead;
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, d1, hp1, d2, mt }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 42 && !o.rebirthw.d1 && o.rebirthw.hp1 === 50 && o.rebirthw.d2 && o.none.d1 && Math.abs(o.rebirthw.ehp / o.none.ehp - 1.15) < 0.01, 'rebirth week');
+  check(r.n === 44 && !o.rebirthw.d1 && o.rebirthw.hp1 === 50 && o.rebirthw.d2 && o.none.d1 && Math.abs(o.rebirthw.ehp / o.none.ehp - 1.15) < 0.01, 'rebirth week');
   check(o.merchw.wk === 'merchw' && Math.abs(o.merchw.mt / o.none.mt - 0.5) < 0.02 && Math.abs(o.merchw.dmg / o.none.dmg - 1.1) < 0.01, 'merchant week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

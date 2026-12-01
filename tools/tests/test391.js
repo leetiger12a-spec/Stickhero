@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       SH.tower(3); const t = G.st.timer; SH.returnBase && SH.returnBase(true);
       out[w || 'none'] = { wk: G.weekly, ehp: e.maxHp, dmg: e.dmg, hp, t }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 42 && o.quickw.wk === 'quickw' && o.quickw.t === Math.round(o.none.t * 0.8) && Math.abs(o.quickw.dmg / o.none.dmg - 1.15) < 0.01, 'quick week');
+  check(r.n === 44 && o.quickw.wk === 'quickw' && o.quickw.t === Math.round(o.none.t * 0.8) && Math.abs(o.quickw.dmg / o.none.dmg - 1.15) < 0.01, 'quick week');
   check(o.healw.wk === 'healw' && o.healw.hp === o.none.hp + 200 && Math.abs(o.healw.ehp / o.none.ehp - 1.1) < 0.01, 'heal week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
