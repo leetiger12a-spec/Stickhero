@@ -1,4 +1,4 @@
-// Build 563: 🍄 포자 정예 — 쓰러지면 초록 독구름(반지름 70, 4초) · 안에 있는 영웅은 0.5초마다 아픔, 정예 28종
+// Build 563: 🍄 포자 정예 — 쓰러지면 초록 독구름(반지름 70, 4초) · 안에 있는 영웅은 0.5초마다 아픔, 정예 29종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const hz = G.hazards.filter(h => h.spore).length; p.inv = 0; const h0 = p.hp; await new Promise(q => setTimeout(q, 1200)); const hurt = p.hp < h0;
     await new Promise(q => setTimeout(q, 3600)); return { hz, hurt, gone: G.hazards.filter(h => h.spore).length === 0, st: ST.sporeElites || 0, sh: ST.sporeHits || 0, kinds: Object.keys(ELITE_K).length }; });
   await page.waitForTimeout(10);
-  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.gone && r.st === 1 && r.sh >= 1 && r.kinds === 28, 'spore elite');
+  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.gone && r.st === 1 && r.sh >= 1 && r.kinds === 29, 'spore elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(' -', e)); process.exit(errors.length ? 1 : 0);
 })();

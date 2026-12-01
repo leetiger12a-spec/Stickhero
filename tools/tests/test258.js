@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const h = makeEnemy('grunt', G.p.x + 500, G.p.y); makeElite(h, 'heal'); h.eT = 0.05; const near = makeEnemy('tank', h.x + 60, h.y), far = makeEnemy('tank', h.x + 400, h.y); G.enemies.push(h, near, far);
     for (const o of [near, far]) { o.hp = o.maxHp * 0.5; o.spd = 0; } h.spd = 0; h.hp = h.maxHp * 0.5; await new Promise(q => setTimeout(q, 250));
     const out = { near: near.hp / near.maxHp, far: far.hp / far.maxHp, self: h.hp / h.maxHp }; G.p.dmgMul = 1; hurtEnemy(h, 1e12, 0, 1, 0); return { ...out, st: ST.healElites, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(Math.abs(r.near - 0.65) < 0.02 && r.far === 0.5 && r.self === 0.5 && r.st >= 1 && r.kinds === 28, 'heal elite');
+  console.log(JSON.stringify(r)); check(Math.abs(r.near - 0.65) < 0.02 && r.far === 0.5 && r.self === 0.5 && r.st >= 1 && r.kinds === 29, 'heal elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; ST.awk = {}; G.st.arena = 3; G.st.arenaRule = 'giant'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     renderDex(); const els = [...document.querySelectorAll('#dexList .dex.awave')], g = els.find(d => d.dataset.k === 'giant'), o = els.find(d => d.dataset.k === 'swift');
     return { n: els.length, total: Object.keys(ARENA_RULES).length, g: g.textContent, off: o.classList.contains('off'), nd: (G.newDex || []).join(), sub: $('dexSub').textContent }; });
-  console.log(JSON.stringify(r)); check(r.n === r.total && r.total === 25 && r.g.includes('거인 웨이브') && r.g.includes('1번 깸') && r.off && r.nd.includes('거인 웨이브') && r.sub.includes('/137 ·'), 'arena wave dex');
+  console.log(JSON.stringify(r)); check(r.n === r.total && r.total === 25 && r.g.includes('거인 웨이브') && r.g.includes('1번 깸') && r.off && r.nd.includes('거인 웨이브') && r.sub.includes('/138 ·'), 'arena wave dex');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

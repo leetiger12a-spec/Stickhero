@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', p.x + 100, p.y); makeElite(e, 'push'); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1e9; e.eT = 0; G.enemies.push(e); p.inv = 0; const d0 = Math.hypot(p.x - e.x, p.y - e.y);
     await new Promise(q => setTimeout(q, 150)); const d1 = Math.hypot(p.x - e.x, p.y - e.y); p.x = e.x - 100; p.y = e.y; p.inv = 5; e.eT = 0; await new Promise(q => setTimeout(q, 150)); const d2 = Math.hypot(p.x - e.x, p.y - e.y);
     hurtEnemy(e, 1e12, 0, 1, 0); return { d0, d1, d2, st: ST.pushElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.d1 > r.d0 + 100 && Math.abs(r.d2 - 100) < 20 && r.st === 1 && r.kinds === 28, 'push elite');
+  console.log(JSON.stringify(r)); check(r.d1 > r.d0 + 100 && Math.abs(r.d2 - 100) < 20 && r.st === 1 && r.kinds === 29, 'push elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

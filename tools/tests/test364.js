@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.screenshot({ path: `${OUT}/b493_sleepy.png` });
   const r2 = await page.evaluate(async () => { const G = SH.G, e = G.enemies.find(x => x.elite === 'sleepy'); const h0 = e.hp; hurtEnemy(e, 100, 0, 1, 0); const d1 = h0 - e.hp; const h1 = e.hp; hurtEnemy(e, 100, 0, 1, 0); const d2 = h1 - e.hp;
     const x0 = e.x, y0 = e.y; await new Promise(q => setTimeout(q, 400)); const moved = Math.hypot(e.x - x0, e.y - y0); return { d1, d2, awake: !e.sleep, haste: e.hasteT > 0, moved, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.still, 'sleeping still'); check(r2.d1 === 2 * r2.d2 && r2.awake && r2.haste && r2.moved > 8 && r2.kinds === 28, 'woke angry');
+  console.log(JSON.stringify(r), JSON.stringify(r2)); check(r.still, 'sleeping still'); check(r2.d1 === 2 * r2.d2 && r2.awake && r2.haste && r2.moved > 8 && r2.kinds === 29, 'woke angry');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
