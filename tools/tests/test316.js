@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', G.p.x + 250, G.p.y); makeElite(e, 'sniper'); e.spd = 0; e.hp = e.maxHp = 1e9; e.eT = 0; G.enemies.push(e); G.ebullets.length = 0;
     await new Promise(q => setTimeout(q, 150)); const aim = e.aimT > 0; await new Promise(q => setTimeout(q, 800)); const shot = G.ebullets.some(b => b.snipe) || (ST.snipes || 0) > 0;
     return { aim, shot, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.aim && r.shot && r.kinds === 24, 'sniper');
+  console.log(JSON.stringify(r)); check(r.aim && r.shot && r.kinds === 25, 'sniper');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

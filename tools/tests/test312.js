@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', G.p.x + 60, G.p.y); makeElite(e, 'thorn'); e.spd = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); G.ebullets.length = 0;
     hurtEnemy(e, 10, 0, 0, 0); const n1 = G.ebullets.filter(b => b.thorn).length; hurtEnemy(e, 10, 0, 0, 0); const n2 = G.ebullets.filter(b => b.thorn).length;
     const hp0 = G.p.hp; await new Promise(q => setTimeout(q, 600)); return { n1, n2, hurt: G.p.hp < hp0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.n1 === 8 && r.n2 === 8 && r.hurt && r.kinds === 24, 'thorn elite');
+  console.log(JSON.stringify(r)); check(r.n1 === 8 && r.n2 === 8 && r.hurt && r.kinds === 25, 'thorn elite');
   await page.waitForTimeout(100); await page.screenshot({ path: `${OUT}/b425_thorn.png`, clip: { x: 60, y: 260, width: 300, height: 220 } });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

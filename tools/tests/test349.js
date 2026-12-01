@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const st1 = ST.phoenixElites || 0;
     const f = makeEnemy('grunt', p.x + 150, p.y); makeElite(f, 'phoenix'); G.enemies.push(f); hurtEnemy(f, 1e9, 1, 0, 0); const g = G.eggs[0]; p.x = g.x; p.y = g.y; await new Promise(q => setTimeout(q, 200));
     return { egg1, reborn: !!re, reHp, egg2, st1, broke: G.eggs.length === 0 && !G.enemies.some(x => x.reborn && !x.dead), st2: ST.eggsBroken || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.egg1 === 1 && r.reborn && Math.abs(r.reHp - 0.5) < 0.05 && r.egg2 === 0 && r.st1 === 1 && r.broke && r.st2 === 1 && r.kinds === 24, 'phoenix elite');
+  console.log(JSON.stringify(r)); check(r.egg1 === 1 && r.reborn && Math.abs(r.reHp - 0.5) < 0.05 && r.egg2 === 0 && r.st1 === 1 && r.broke && r.st2 === 1 && r.kinds === 25, 'phoenix elite');
   await page.evaluate(() => { const G = SH.G, p = G.p; G.eggs = [{ x: p.x + 70, y: p.y - 30, t: 2, type: 'grunt' }]; }); await page.waitForTimeout(200); await page.screenshot({ path: `${OUT}/b474_egg.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
