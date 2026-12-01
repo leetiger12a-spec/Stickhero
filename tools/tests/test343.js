@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     G.enemies = G.enemies.filter(e => e.boss); B.callT = 0.05; await new Promise(q => setTimeout(q, 300)); const n1 = G.enemies.filter(e => e.called).length; for (let k = 0; k < 4; k++) { B.callT = 0.01; await new Promise(q => setTimeout(q, 120)); } const n2 = G.enemies.filter(e => e.called && !e.dead).length; const g0 = G.enemies.filter(e => e.called).every(e => e.gold === 0);
     return { th: !!B.callB, n1, n2, g0, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.n1 === 3 && r.n2 === 12 && r.g0 && r.mods === 26, 'call body'); await page.screenshot({ path: `${OUT}/b466_call.png` });
+  console.log(JSON.stringify(r)); check(r.th && r.n1 === 3 && r.n2 === 12 && r.g0 && r.mods === 27, 'call body'); await page.screenshot({ path: `${OUT}/b466_call.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
