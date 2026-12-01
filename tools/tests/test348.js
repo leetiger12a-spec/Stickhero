@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const gm = { x: p.x + 150, y: p.y - 150, v: 1, bob: 0, age: 0 }; G.gems.push(gm); await new Promise(q => setTimeout(q, 1200)); const got = !G.gems.includes(gm);
     G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     return { spd: e1.spd / e0.spd, g0: e0.gold, g1: e1.gold, got, st: ST.magWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(Math.abs(r.spd - 1.3) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.got && r.st === 1 && r.rules === 25, 'magnet wave');
+  console.log(JSON.stringify(r)); check(Math.abs(r.spd - 1.3) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.got && r.st === 1 && r.rules === 26, 'magnet wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
