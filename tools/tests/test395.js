@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.dmg = 0; G.goo = []; await new Promise(q => setTimeout(q, 1300)); const n = G.goo.length;
     return { th: !!B.gooB, n, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.n >= 2 && r.mods === 23, 'goo body');
+  console.log(JSON.stringify(r)); check(r.th && r.n >= 2 && r.mods === 24, 'goo body');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

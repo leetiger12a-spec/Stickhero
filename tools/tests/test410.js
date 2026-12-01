@@ -1,4 +1,4 @@
-// Build 553: 🧨 오늘의 보스 특기 자폭 졸개 — 7초마다 자폭 정예 졸개 2마리(금화 없음), 특기 23개
+// Build 553: 🧨 오늘의 보스 특기 자폭 졸개 — 7초마다 자폭 정예 졸개 2마리(금화 없음), 특기 24개
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.spd = 0; B.dmg = 0; B.x = G.p.x; B.y = G.p.y - 300; G.enemies = G.enemies.filter(x => x.boss); B.kamiT = 0.05; await new Promise(q => setTimeout(q, 200)); const ms = G.enemies.filter(x => x.called); const n = ms.length === 2 && ms.every(x => x.elite === "boom" && x.gold === 0) ? 1 : 0;
     return { th: !!B.kamiB, n, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.n === 1 && r.mods === 23, 'kami minions');
+  console.log(JSON.stringify(r)); check(r.th && r.n === 1 && r.mods === 24, 'kami minions');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
