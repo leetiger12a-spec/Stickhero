@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G, p = G.p; p.hp = p.maxHp = 1e9; G.weapons = {}; G.timers = {}; const R = Math.random; Math.random = () => 0.5; G.st.arenaRule = null; const e0 = makeEnemy('grunt', 0, 0); G.st.arenaRule = 'twinw'; const e1 = makeEnemy('grunt', 0, 0); Math.random = R;
     G.enemies = []; G.st.acc = 3.5; await new Promise(q => setTimeout(q, 60)); const n = G.enemies.length; G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     return { hp: e1.maxHp / e0.maxHp, g0: e0.gold, g1: e1.gold, n, st: ST.twinWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(Math.abs(r.hp - 0.6) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.n >= 6 && r.n % 2 === 0 && r.st === 1 && r.rules === 24, 'twin wave');
+  console.log(JSON.stringify(r)); check(Math.abs(r.hp - 0.6) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.n >= 6 && r.n % 2 === 0 && r.st === 1 && r.rules === 25, 'twin wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
