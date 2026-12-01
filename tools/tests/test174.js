@@ -19,6 +19,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const pr = await page.evaluate(() => { window.__towerRule = 'giant'; SH.tower(12); const g0 = SH.G.gold; SH.G.enemies.length = 0; stageClear(SH.G.p.x, SH.G.p.y); return SH.G.gold - g0; });
   check(pr === Math.round((15 + 12 * 6) * 1.6), 'giant prize ' + pr);
   // 무작위로 고를 때 6가지 모두 나올 수 있음
-  check(await page.evaluate(() => Object.keys(TOWER_RULES).length === 17), 'seventeen rules');
+  check(await page.evaluate(() => Object.keys(TOWER_RULES).length === 18), 'seventeen rules');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
