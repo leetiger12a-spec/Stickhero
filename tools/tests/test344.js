@@ -13,6 +13,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'boltw'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q = await page.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done)); console.log(q.join(' '), ok0); check(q.every(x => x.endsWith(':true')) && !ok0, 'quests 467');
-  const ac = await page.evaluate(() => ['teamult20', 'allyrv10', 'thief10'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '20,10,10|146', 'ach 469');
+  const ac = await page.evaluate(() => ['teamult20', 'allyrv10', 'thief10'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '20,10,10|149', 'ach 469');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
