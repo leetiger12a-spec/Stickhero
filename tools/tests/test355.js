@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G, p = G.p; p.hp = p.maxHp = 1e9; const R = Math.random; Math.random = () => 0.5; G.st.arenaRule = null; const e0 = makeEnemy('grunt', 0, 0); G.st.arenaRule = 'frostw'; const e1 = makeEnemy('grunt', 0, 0); Math.random = R;
     p.slowT = 0; p.inv = 0; hurtPlayer(1); const slow = p.slowT > 0.9; G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     return { spd: e1.spd / e0.spd, g0: e0.gold, g1: e1.gold, slow, st: ST.frostWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(Math.abs(r.spd - 0.85) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.slow && r.st === 1 && r.rules === 28, 'frost wave');
+  console.log(JSON.stringify(r)); check(Math.abs(r.spd - 0.85) < 0.01 && r.g1 === Math.ceil(r.g0 * 1.5) && r.slow && r.st === 1 && r.rules === 29, 'frost wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
