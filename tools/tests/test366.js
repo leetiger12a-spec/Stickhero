@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     G.enemies = []; G.st.acc = 0; const a0 = G.st.acc; await new Promise(q => setTimeout(q, 1000)); return { rule: G.st.rule, n: G.enemies.length, hp }; }, rule);
   const a = await run(null), w = await run('swarm');
   const pr = await page.evaluate(() => { const G = SH.G, g0 = G.gold; G.enemies.length = 0; stageClear(G.p.x, G.p.y); return { prize: G.gold - g0, n: Object.keys(TOWER_RULES).length }; });
-  console.log(JSON.stringify(a), JSON.stringify(w), JSON.stringify(pr)); check(w.rule === 'swarm' && w.n >= a.n * 1.4 && Math.abs(w.hp / a.hp - 0.5) < 0.01 && pr.prize === Math.round((15 + 12 * 6) * 1.3) && pr.n === 20, 'swarm floor');
+  console.log(JSON.stringify(a), JSON.stringify(w), JSON.stringify(pr)); check(w.rule === 'swarm' && w.n >= a.n * 1.4 && Math.abs(w.hp / a.hp - 0.5) < 0.01 && pr.prize === Math.round((15 + 12 * 6) * 1.3) && pr.n === 21, 'swarm floor');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
