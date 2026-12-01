@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.evaluate(() => { const G = SH.G; G.stageN = 3; SH.openMap(); }); await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   const r = await page.evaluate(async () => { const G = SH.G, p = G.p; p.hp = p.maxHp = 1e9; G.st.arenaRule = 'venomw'; let n = 0; for (let i = 0; i < 400; i++) if (makeEnemy('grunt', 0, 0).elite === 'venom') n++;
     G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400)); return { ratio: n / 400, st: ST.venomWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.ratio > 0.22 && r.ratio < 0.38 && r.st === 1 && r.rules === 26, 'venom wave');
+  console.log(JSON.stringify(r)); check(r.ratio > 0.22 && r.ratio < 0.38 && r.st === 1 && r.rules === 27, 'venom wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
