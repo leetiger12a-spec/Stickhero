@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', G.p.x + 70, G.p.y); makeElite(e, 'freeze'); e.spd = 0; e.hp = e.maxHp = 1e9; e.eT = 0; G.enemies.push(e); G.hazards.length = 0; G.p.inv = 0; G.p.slowT = 0;
     await new Promise(q => setTimeout(q, 150)); const hz = G.hazards.filter(h => h.freeze).length; const hp0 = G.p.hp; await new Promise(q => setTimeout(q, 1300)); const hurt = G.p.hp < hp0, slow = G.p.slowT > 0.5;
     e.hp = 0; killEnemy(e); return { hz, hurt, slow, st: ST.freezeElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.slow && r.st >= 1 && r.kinds === 23, 'freeze elite');
+  console.log(JSON.stringify(r)); check(r.hz === 1 && r.hurt && r.slow && r.st >= 1 && r.kinds === 24, 'freeze elite');
   await page.evaluate(() => { const G = SH.G, e = makeEnemy('grunt', G.p.x + 70, G.p.y - 40); makeElite(e, 'freeze'); e.spd = 0; e.eT = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); }); await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/b503_freeze.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
