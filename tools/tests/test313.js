@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G; G.stageN = 6; G.dbossDay = 0; G.p.hp = G.p.maxHp = 1e9; window.__dboss = { n: 2, mod: 9 }; startDBoss(); G.st.t = 99;
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     G.ebullets.length = 0; hurtEnemy(B, 10, 0, 0, 0); const n = G.ebullets.filter(b => b.thorn).length; return { th: !!B.thornB, n, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.n === 12 && r.mods === 25, 'thorn body');
+  console.log(JSON.stringify(r)); check(r.th && r.n === 12 && r.mods === 26, 'thorn body');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

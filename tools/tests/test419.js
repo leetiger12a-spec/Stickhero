@@ -1,4 +1,4 @@
-// Build 564: 🍄 오늘의 보스 특기 포자 구름 — 5초마다 영웅 자리에 독구름(경고 1초), 특기 25개
+// Build 564: 🍄 오늘의 보스 특기 포자 구름 — 5초마다 영웅 자리에 독구름(경고 1초), 특기 26개
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.spd = 0; B.dmg = 0; B.x = G.p.x; B.y = G.p.y - 300; G.enemies = G.enemies.filter(x => x.boss); B.sporeT = 0.05; await new Promise(q => setTimeout(q, 200)); const hz = G.hazards.filter(h => h.spore); const n = hz.length === 1 && Math.abs(hz[0].x - G.p.x) < 5 ? 1 : 0; G.p.inv = 0; const h0 = G.p.hp; if (hz[0]) hz[0].dmg = 20; await new Promise(q => setTimeout(q, 1300)); const hurt = G.p.hp < h0; B.hp = 1; G.hitSrc = null; hurtEnemy(B, 99, 0, 0, 0); await new Promise(q => setTimeout(q, 300));
     return { th: !!B.sporeB, n, hurt, st: ST.sporeBosses || 0, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.n === 1 && r.hurt && r.st === 1 && r.mods === 25, 'spore boss');
+  console.log(JSON.stringify(r)); check(r.th && r.n === 1 && r.hurt && r.st === 1 && r.mods === 26, 'spore boss');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
