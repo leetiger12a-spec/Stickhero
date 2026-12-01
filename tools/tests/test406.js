@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const b0 = bankGold(), el = makeEnemy('grunt', p.x + 200, p.y); makeElite(el, wantedElite()); G.enemies.push(el); hurtEnemy(el, 1e12, 0, 1, 0); const gain = bankGold() - b0;
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, left, gain, cost: statueCost(3) }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 38 && o.wantw.left === 6 && o.none.left === 3 && o.wantw.gain === 200 && o.none.gain === 100 && Math.abs(o.wantw.hp / o.none.hp - 1.1) < 0.01, 'wanted week');
+  check(r.n === 40 && o.wantw.left === 6 && o.none.left === 3 && o.wantw.gain === 200 && o.none.gain === 100 && Math.abs(o.wantw.hp / o.none.hp - 1.1) < 0.01, 'wanted week');
   check(o.statuew.cost === o.none.cost / 2 && Math.abs(o.statuew.dmg / o.none.dmg - 1.1) < 0.01, 'statue week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
