@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const g = G.goo[0]; p.slowT = 0; p.x = g.x; p.y = g.y; await new Promise(q => setTimeout(q, 150)); const slow = p.slowT > 0; hurtEnemy(e, 1e12, 0, 1, 0);
     return { n, slow, st: ST.gooElites || 0, kinds: Object.keys(ELITE_K).length }; });
   await page.screenshot({ path: `${OUT}/b532_goo.png` });
-  console.log(JSON.stringify(r)); check(r.n >= 2 && r.slow && r.st === 1 && r.kinds === 26, 'goo elite');
+  console.log(JSON.stringify(r)); check(r.n >= 2 && r.slow && r.st === 1 && r.kinds === 27, 'goo elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
