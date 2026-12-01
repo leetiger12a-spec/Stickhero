@@ -11,7 +11,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const t = makeEnemy('grunt', p.x + 200, p.y); makeElite(t, 'thief'); G.enemies.push(t); hurtEnemy(t, 1e12, 0, 1, 0);
     renderDex(); const els = [...document.querySelectorAll('#dexList .dex.elite')]; const q = els.find(d => d.dataset.k === 'quake'), th = els.find(d => d.dataset.k === 'thief'), sh = els.find(d => d.dataset.k === 'shield');
     return { n: els.length, q: q.textContent, qs: q.querySelector('.stars').childNodes[0].textContent, th: th.textContent, sh: sh.textContent, off: sh.classList.contains('off'), head: [...document.querySelectorAll('#dexList .dexH')].some(h => h.textContent.includes('정예 27종')) }; });
-  console.log(JSON.stringify(r)); check(r.n === 27 && r.head && r.q.includes('지진 정예') && r.q.includes('10마리') && r.qs === '★★' && r.th.includes('1마리') && r.sh.includes('???') && r.off, 'elite dex');
+  console.log(JSON.stringify(r)); check(r.n === 28 && r.head && r.q.includes('지진 정예') && r.q.includes('10마리') && r.qs === '★★' && r.th.includes('1마리') && r.sh.includes('???') && r.off, 'elite dex');
   await page.evaluate(() => { showOv('ovDex'); const el = document.querySelector('#dexList .dex.elite'); el.scrollIntoView(); }).catch(() => {}); await page.waitForTimeout(300); await page.screenshot({ path: `${OUT}/b481_dex.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

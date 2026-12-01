@@ -8,6 +8,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(900);
   await page.evaluate(() => { ST.goldSpent = 12345; ST.retries = 2; ST.goldRevives = 3; ST.trains = 4; }); await page.click('#bStats'); await page.waitForTimeout(300);
   const t = await page.evaluate(() => [...document.querySelectorAll('.st')].map(e => e.textContent)); const has = (a, b) => t.some(x => x.includes(a) && x.includes(b));
-  console.log(t.length); check(t.length === 136 && has('쓴 금화', '12,345') && has('영웅 동상', 'Lv 7') && has('재도전권', '2장') && has('금화 부활', '3번') && has('동료 특훈', '4번'), 'stat rows');
+  console.log(t.length); check(t.length === 137 && has('쓴 금화', '12,345') && has('영웅 동상', 'Lv 7') && has('재도전권', '2장') && has('금화 부활', '3번') && has('동료 특훈', '4번'), 'stat rows');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
