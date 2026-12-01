@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     for (let k = 0; k < 30 && !G.boss; k++) await new Promise(q => setTimeout(q, 100)); if (G.intro) endIntro(); const B = G.boss; B.spd = 0; B.dmg = 0;
     B.spd = 0; B.dmg = 10; G.hazards.length = 0; await new Promise(q => setTimeout(q, 200)); const h0 = G.hazards.filter(h => h.blast).length; B.hp = B.maxHp * 0.2; await new Promise(q => setTimeout(q, 200)); const h1 = G.hazards.filter(h => h.blast).length; B.hp = B.maxHp * 0.1; await new Promise(q => setTimeout(q, 200)); const h2 = G.hazards.filter(h => h.blast).length + (G.hazards.some(h => h.blast) ? 0 : 1);
     return { th: !!B.blastB, h0, h1, once: !!B.blasted, mods: DBOSS_MOD.length }; });
-  console.log(JSON.stringify(r)); check(r.th && r.h0 === 0 && r.h1 === 1 && r.once && r.mods === 22, 'blast body');
+  console.log(JSON.stringify(r)); check(r.th && r.h0 === 0 && r.h1 === 1 && r.once && r.mods === 23, 'blast body');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
