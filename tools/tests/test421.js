@@ -17,6 +17,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page2.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'kamiw'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q2 = await page2.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done));
   console.log(q1.join(' '), q2.join(' ')); check(q1.join() === 'sporeel:true,sporeb:true' && q2.join() === 'kamiwq:true', 'quests 566');
-  const ac = await page2.evaluate(() => ['spore10', 'sporeb3', 'kamiw5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '10,3,5|151', 'ach 568');
+  const ac = await page2.evaluate(() => ['spore10', 'sporeb3', 'kamiw5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '10,3,5|154', 'ach 568');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

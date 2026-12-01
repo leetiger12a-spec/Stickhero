@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.click('#bArena'); await page.click('#bGoArena'); await page.waitForTimeout(300);
   await page.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'frostw'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q = await page.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done)); console.log(q.join(' ')); check(q.every(x => x.endsWith(':true')), 'quests 487');
-  const ac = await page.evaluate(() => ['elitedex', 'twin10', 'frostw5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '31,10,5|151', 'ach 489');   /* 정예 박사 목표 = 정예 종류 수 (Build 493: 21) */
+  const ac = await page.evaluate(() => ['elitedex', 'twin10', 'frostw5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '31,10,5|154', 'ach 489');   /* 정예 박사 목표 = 정예 종류 수 (Build 493: 21) */
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

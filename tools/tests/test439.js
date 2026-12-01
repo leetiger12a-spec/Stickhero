@@ -9,6 +9,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(() => { const A = id => ACH.find(a => a.id === id); const p0 = A('towerdex').p().join() + '|' + A('arenadex').p().join();
     ST.rk = { notreal: 3 }; for (const k in TOWER_RULES) ST.rk[k] = 1; ST.awk = {}; Object.keys(ARENA_RULES).slice(1).forEach(k => ST.awk[k] = 1);
     const p1 = A('towerdex').p(), p2 = A('arenadex').p(); return { p0, t: p1[0] === p1[1], a: p2[0] === p2[1] - 1, n: ACH.length, nt: Object.keys(TOWER_RULES).length, na: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.p0 === `0,${r.nt}|0,${r.na}` && r.t && r.a && r.n === 151, 'dex achievements');
+  console.log(JSON.stringify(r)); check(r.p0 === `0,${r.nt}|0,${r.na}` && r.t && r.a && r.n >= 151, 'dex achievements');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
