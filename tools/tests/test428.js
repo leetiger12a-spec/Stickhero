@@ -1,4 +1,4 @@
-// Build 575: 퀘스트 3종 — 🐌 끈적이 웨이브 · 🦂 독침 정예 2마리 · 🦂 독 숨결 보스
+// Build 575·577(업적 3개): 퀘스트 3종 — 🐌 끈적이 웨이브 · 🦂 독침 정예 2마리 · 🦂 독 숨결 보스
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -17,5 +17,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page2.evaluate(async () => { const G = SH.G; G.p.hp = G.p.maxHp = 1e9; G.st.arena = 3; G.st.arenaRule = 'goow'; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 500)); });
   const q2 = await page2.evaluate(() => SH.G.quests.map(x => x.id + ':' + x.done));
   console.log(q1.join(' '), q2.join(' ')); check(q1.join() === 'venomel:true,venomb:true' && q2.join() === 'goowq:true', 'quests 575');
+  const ac = await page2.evaluate(() => ['venom10', 'venomb3', 'goow5'].map(k => ACH.find(a => a.id === k).p()[1]).join() + '|' + ACH.length); console.log(ac); check(ac === '10,3,5|146', 'ach 577');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
