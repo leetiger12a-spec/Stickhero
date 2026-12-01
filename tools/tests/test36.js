@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   // 시작 화면 → 업적 → 몬스터 도감
   await page.click('#bAchT'); await page.waitForTimeout(150); await page.click('#bDexA'); await page.waitForTimeout(300);
   console.log(await sub()); check((await sub()).includes('0/37'), 'dex not 0/37');   // Build 67: 단계별 적 9종, Build 84: 골렘 보스 5종 추가
-  check(await page.evaluate(() => document.querySelectorAll('#dexList .dex:not(.ally):not(.elite):not(.bmod)').length === 37 && document.querySelectorAll('#dexList .dex.off:not(.ally):not(.elite):not(.bmod)').length === 37 && document.querySelectorAll('#dexList .dex.ally').length === 5), 'not 18 shadows');   // Build 92: 동료 5종
+  check(await page.evaluate(() => document.querySelectorAll('#dexList .dex:not(.ally):not(.elite):not(.bmod):not(.trule)').length === 37 && document.querySelectorAll('#dexList .dex.off:not(.ally):not(.elite):not(.bmod):not(.trule)').length === 37 && document.querySelectorAll('#dexList .dex.ally').length === 5), 'not 18 shadows');   // Build 92: 동료 5종
   await page.click('#bDexOk'); await page.waitForTimeout(100);
   check(await page.evaluate(() => state === 'ach'), 'not back to ach'); await page.click('#bAchOk');
   // 확률: makeEnemy 30,000번 → 황금 약 20번
@@ -37,7 +37,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   // 일시정지 → 몬스터 도감
   await page.click('#bPause'); await page.waitForTimeout(150); await page.click('#bDexP'); await page.waitForTimeout(250);
   console.log(await sub()); check((await sub()).includes('3/37'), 'dex not 3/37');
-  const cards = await page.evaluate(() => [...document.querySelectorAll('#dexList .dex:not(.off):not(.ally):not(.elite):not(.bmod)')].map(d => d.querySelector('b').textContent + '|' + (d.querySelector('.stars').firstChild && d.querySelector('.stars').firstChild.nodeType === 3 ? d.querySelector('.stars').firstChild.textContent.length : 0) + '|' + (d.querySelector('.gold.on') ? 'G' : '')));
+  const cards = await page.evaluate(() => [...document.querySelectorAll('#dexList .dex:not(.off):not(.ally):not(.elite):not(.bmod):not(.trule)')].map(d => d.querySelector('b').textContent + '|' + (d.querySelector('.stars').firstChild && d.querySelector('.stars').firstChild.nodeType === 3 ? d.querySelector('.stars').firstChild.textContent.length : 0) + '|' + (d.querySelector('.gold.on') ? 'G' : '')));
   console.log(cards.join(' ; ')); check(cards.some(c => c.startsWith('빨간 졸개|1|')), 'grunt card not 1 star (12 kills)'); check(cards.some(c => c.startsWith('대왕 슬라임|1|')), 'boss card not 1 star'); check(cards.some(c => c.startsWith('분홍 날쌘이') && c.endsWith('G')), 'golden badge missing');
   await page.screenshot({ path: `${OUT}/b64_dex.png` });
   await page.click('#bDexOk'); await page.waitForTimeout(100); check(await page.evaluate(() => state === 'paused'), 'not back to pause');
