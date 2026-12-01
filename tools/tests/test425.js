@@ -1,4 +1,4 @@
-// Build 572: 🦂 독침 정예 — 닿으면 3초 동안 독(0.5초마다 공격의 25%), 다시 닿으면 3초로 새로, 정예 29종
+// Build 572: 🦂 독침 정예 — 닿으면 3초 동안 독(0.5초마다 공격의 25%), 다시 닿으면 3초로 새로, 정예 30종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -12,6 +12,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     await new Promise(q => setTimeout(q, 2200)); const h1 = p.hp; await new Promise(q => setTimeout(q, 800)); const over = p.hp === h1;
     const k = makeEnemy('grunt', p.x + 300, p.y); makeElite(k, 'venom'); G.enemies.push(k); G.hitSrc = null; hurtEnemy(k, 1e12, 0, 0, 0);
     return { pois, lost, over, vh: ST.venomHits || 0, st: ST.venomElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.pois && r.lost >= 20 && r.lost <= 40 && r.over && r.vh === 1 && r.st === 1 && r.kinds === 29, 'venom elite');
+  console.log(JSON.stringify(r)); check(r.pois && r.lost >= 20 && r.lost <= 40 && r.over && r.vh === 1 && r.st === 1 && r.kinds === 30, 'venom elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(' -', e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -11,6 +11,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     hurtEnemy(e, 1e12, 0, 1, 0); return { hurt, st: ST.bladeElites || 0, kinds: Object.keys(ELITE_K).length }; });
   await page.evaluate(() => { const G = SH.G, e = makeEnemy('grunt', G.p.x + 90, G.p.y - 60); makeElite(e, 'blade'); e.spd = 0; e.dmg = 0; e.hp = e.maxHp = 1e9; G.enemies.push(e); }); await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}/b543_blade.png` });
-  console.log(JSON.stringify(r)); check(r.hurt && r.st === 1 && r.kinds === 29, 'blade elite');
+  console.log(JSON.stringify(r)); check(r.hurt && r.st === 1 && r.kinds === 30, 'blade elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
