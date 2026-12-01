@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       const R = Math.random; Math.random = () => 0.5; const e = makeEnemy('grunt', 0, 0); Math.random = R; const hit = src => { const t = makeEnemy('grunt', 0, 0); t.hp = t.maxHp = 1e6; const R2 = Math.random; Math.random = () => 0.99; G.hitSrc = src; hurtEnemy(t, 100, 0, 0, 0); G.hitSrc = null; Math.random = R2; return 1e6 - t.hp; };   /* 무작위 치명타가 끼지 않게 고정 */
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, spd: e.spd, orb: hit('orb'), ham: hit('hammer'), pis: hit('pistol') }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 40 && o.firew.wk === 'firew' && Math.abs(o.firew.orb / o.none.orb - 1.4) < 0.01 && Math.abs(o.firew.ham / o.none.ham - 1.4) < 0.01 && o.firew.pis === o.none.pis && Math.abs(o.firew.hp / o.none.hp - 1.1) < 0.01, 'fire week');
+  check(r.n === 42 && o.firew.wk === 'firew' && Math.abs(o.firew.orb / o.none.orb - 1.4) < 0.01 && Math.abs(o.firew.ham / o.none.ham - 1.4) < 0.01 && o.firew.pis === o.none.pis && Math.abs(o.firew.hp / o.none.hp - 1.1) < 0.01, 'fire week');
   check(o.chillw.wk === 'chillw' && Math.abs(o.chillw.spd / o.none.spd - 0.85) < 0.01 && Math.abs(o.chillw.hp / o.none.hp - 1.15) < 0.01, 'chill week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

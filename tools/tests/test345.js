@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       G.nextBoss = 999; const am = allyMul({ lvl: 1 }); G.xp = G.need + 1; await new Promise(q => setTimeout(q, 400)); const cards = document.querySelectorAll('#cards .card').length; showOv(null); state = 'play';
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, am, cards }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 40 && o.allyw.wk === 'allyw' && Math.abs(o.allyw.am / o.none.am - 1.5) < 1e-6 && Math.abs(o.allyw.hp / o.none.hp - 1.1) < 0.01, 'ally week');
+  check(r.n === 42 && o.allyw.wk === 'allyw' && Math.abs(o.allyw.am / o.none.am - 1.5) < 1e-6 && Math.abs(o.allyw.hp / o.none.hp - 1.1) < 0.01, 'ally week');
   check(o.cardw.wk === 'cardw' && o.cardw.cards === 4 && o.none.cards === 3 && Math.abs(o.cardw.dmg / o.none.dmg - 1.15) < 0.01, 'card week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

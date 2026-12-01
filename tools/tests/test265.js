@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       G.nextBoss = 999; G.merchT = 0.01; G.banner = null; await new Promise(q => setTimeout(q, 250)); const M = G.merchant, o = M && MERCH.find(x => x.k === M.k);
       out[w || 'none'] = { wk: G.weekly, hp: e.maxHp, dmg: e.dmg, max: tmapMax(), ratio: M ? M.price / o.price(G.lvl || 1) : null }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 40 && o.tmapw.wk === 'tmapw' && o.tmapw.max === 5 && o.none.max === 3 && Math.abs(o.tmapw.dmg / o.none.dmg - 1.1) < 0.01, 'explore week');
+  check(r.n === 42 && o.tmapw.wk === 'tmapw' && o.tmapw.max === 5 && o.none.max === 3 && Math.abs(o.tmapw.dmg / o.none.dmg - 1.1) < 0.01, 'explore week');
   check(o.bigw.wk === 'bigw' && Math.abs(o.bigw.hp / o.none.hp - 1.1) < 0.01 && Math.abs(o.bigw.ratio - 0.7) < 0.02 && Math.abs(o.none.ratio - 1) < 0.01, 'big spender week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

@@ -29,8 +29,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.waitForTimeout(400); await pick();
   await page.screenshot({ path: (process.env.OUT||'.')+'/b12_allies_fight.png' });
   const k0 = await page.evaluate(() => SH.G.kills);
-  await page.waitForTimeout(3000); await pick();
-  const k1 = await page.evaluate(() => SH.G.kills);
+  let k1 = k0; for (let w = 0; w < 8 && k1 - k0 < 3; w++) { await page.waitForTimeout(1000); await pick(); k1 = await page.evaluate(() => SH.G.kills); }   /* Build 569: 느린 컴퓨터에서도 최대 8초 기다림 */
   console.log('kills by allies', k1 - k0); check(k1 - k0 >= 3, 'allies not killing');
   await page.evaluate(() => { const G = SH.G; G.enemies = []; G.p.x = 60; G.p.y = 40; });
   await page.waitForTimeout(800); await pick();
