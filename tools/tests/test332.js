@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const r = await page.evaluate(async () => { const G = SH.G, p = G.p; G.st.arenaRule = null; const d0 = makeEnemy('grunt', 0, 0).dmg; G.st.arenaRule = 'vampw'; const e = makeEnemy('grunt', p.x + 40, p.y); G.enemies.push(e);
     p.maxHp = 1000; p.hp = 500; killEnemy(e); const hp = p.hp; G.st.nextRule = null; G.st.timer = 0.05; await new Promise(q => setTimeout(q, 400));
     return { ratio: e.dmg / d0, hp, st: ST.vampWaves || 0, rules: Object.keys(ARENA_RULES).length }; });
-  console.log(JSON.stringify(r)); check(Math.abs(r.ratio - 1.3) < 0.01 && r.hp === 530 && r.st === 1 && r.rules === 21, 'vamp wave');
+  console.log(JSON.stringify(r)); check(Math.abs(r.ratio - 1.3) < 0.01 && r.hp === 530 && r.st === 1 && r.rules === 22, 'vamp wave');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
