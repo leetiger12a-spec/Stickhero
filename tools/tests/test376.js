@@ -10,7 +10,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
       let sl = 0, d = 0; for (let i = 0; i < 500; i++) { const e = makeEnemy('grunt', 0, 0); if (e.sleep) sl++; d = e.dmg; } p.hp = p.maxHp = 1e6; p.inv = 0; p.slowT = 0; hurtPlayer(1);
       out[w || 'none'] = { wk: G.weekly, sl: sl / 500, d, mul: p.dmgMul, slow: p.slowT }; } return { out, n: WEEKLY.length }; });
   console.log(JSON.stringify(r)); const o = r.out;
-  check(r.n === 44 && o.napw.sl > 0.13 && o.napw.sl < 0.27 && o.none.sl === 0 && Math.abs(o.napw.d / o.none.d - 1.1) < 0.01, 'nap week');
+  check(r.n === 46 && o.napw.sl > 0.13 && o.napw.sl < 0.27 && o.none.sl === 0 && Math.abs(o.napw.d / o.none.d - 1.1) < 0.01, 'nap week');
   check(Math.abs(o.strongw.mul / o.none.mul - 1.25) < 1e-6 && o.strongw.slow >= 0.5 && !(o.none.slow > 0), 'strong week');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
