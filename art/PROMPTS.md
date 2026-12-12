@@ -592,3 +592,32 @@ GRID RULES (strict):
 BACKGROUND: plain pure white (#FFFFFF) everywhere, no grid lines, no frame borders, no shadows on the ground, no sticker border, no text, no letters, no numbers, no watermark.
 QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
 ```
+
+---
+
+## 🧑 성장한 영웅·동료 5명 디자인 (Build 606 준비, ChatGPT용 1장) → `hero_adult` `ally_sword_adult` `ally_archer_adult` `ally_bomber_adult` `ally_shield_adult`
+첨부 3장: ① `art/ref/STYLE_MASTER.png` (그림체 정답) ② `art/batch2_test_src.png` (어른 비율·옛 성장 디자인) ③ `art/hero_src.png` (영웅 디자인). 받으면 칸별 검사 후, 다음은 이 5명의 걷기·공격 GIF(24칸, 위 GIF 틀).
+```
+TASK: one 2D game character design sheet for a mobile action game: 5 grown-up heroes standing in a row.
+Wide landscape image (3:2).
+
+STYLE (most important — copy image 1 exactly): image 1 shows 6 finished characters. Match their art style 100%: same thick, uniform dark-brown/black outlines (about 3-4 px at this size), same flat cel shading with only 2-3 tones per color plus one sharp white highlight, same bright SATURATED colors, same angry/confident expressions with big eyes. Clean vector-like game art. NOT painterly, NOT soft airbrush, NOT realistic, NOT thin sketchy lines, NOT muted or brownish colors, NOT 3D render.
+
+PROPORTIONS (different from image 1): these are the SAME characters years later, grown up. Use adult heroic proportions like image 2: head about 1/5 of total height (NOT 1/3 chibi), longer legs and arms, broader shoulders, taller and stronger body. Keep the thick outlines and bright colors of image 1.
+
+CHARACTERS (left to right, all facing right, full body, 3/4 top-down game view, standing ready-to-fight pose):
+1. The orange hero from image 3, grown up: same orange skin, red headband with long flowing tails, red scarf, steel shoulder armor, brown leather belt with gold buckle, black pants, brown boots, holding a longer steel sword.
+2. The orange tabby cat swordsman from image 2, grown up: red cape and red scarf, steel shoulder armor, leather vest, a sword in each hand.
+3. The grey tabby cat archer from image 2, grown up: blue hood, blue quilted vest, quiver of arrows on the back, a big recurve bow.
+4. The calico cat bomber from image 2, grown up: goggles on the head, yellow padded vest, green cargo pants, holding a big black round bomb with a lit fuse.
+5. The shiba dog shield knight from image 2, grown up: full green plate armor, a big green shield with a lion face.
+
+LAYOUT (strict):
+- Exactly 5 characters in one row, evenly spaced, all at the same scale (character 5 may be a little bulkier but the same height).
+- Each character fills about 75% of the image height. All feet on the same ground line.
+- VERY WIDE empty white space between characters; no part of any character (sword, bow, cape, shield) may come near another character.
+- No extra items floating outside the characters, no effects, no dust.
+
+BACKGROUND: plain pure white (#FFFFFF) everywhere, no ground line, no shadows, no gradient, no frame borders, no text, no letters, no numbers, no watermark, no logo, no signature.
+QUALITY: ultra high resolution, QHD (2560x1440) or higher, crisp clean lines
+```
