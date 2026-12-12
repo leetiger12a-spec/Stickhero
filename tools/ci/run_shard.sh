@@ -6,7 +6,8 @@ SHARD=${SHARD:-0}; SHARDS=${SHARDS:-1}
 mkdir -p shots
 pass=0; fail=0; failed=()
 i=0
-for f in $(ls tools/tests/test*.js | sort -V); do
+LIST=${TESTS:-$(ls tools/tests/test*.js | sort -V)}   # TESTS="tools/tests/test10.js ..." 이면 그것만
+for f in $LIST; do
   if [ $((i % SHARDS)) -eq "$SHARD" ]; then
     name=$(basename "$f" .js)
     if timeout 600 node "$f" > "shots/$name.log" 2>&1; then pass=$((pass+1)); echo "PASS $name"

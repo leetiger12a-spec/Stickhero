@@ -4,6 +4,11 @@ on:
   push:
     branches: [main, 'claude/**']
   workflow_dispatch:
+    inputs:
+      tests:
+        description: '이 시험만 (빈칸이면 전체), 예: tools/tests/test10.js tools/tests/test32.js'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -24,7 +29,7 @@ jobs:
           python-version: '3.12'
       - name: 시험 도구 설치 (Playwright 1.63 · 크롬 · fontTools)
         run: |
-          pip install fonttools
+          pip install fonttools brotli
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 http-server@14 >/dev/null
           npx playwright install --with-deps chromium
           sudo mkdir -p /opt/node22/lib/node_modules /home/user
@@ -38,6 +43,7 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: 8
+          TESTS: ${{ github.event.inputs.tests }}
         run: bash tools/ci/run_shard.sh
       - name: 결과 올리기
         if: always()
