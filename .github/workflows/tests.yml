@@ -1,0 +1,50 @@
+# 🧪 GitHub 시험 (Build 606~): Playwright 시험 전체를 GitHub에서 돌림 (8개로 나눠서 동시에)
+name: tests
+on:
+  push:
+    branches: [main, 'claude/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 시험 도구 설치 (Playwright 1.63 · 크롬 · fontTools)
+        run: |
+          pip install fonttools
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 http-server@14 >/dev/null
+          npx playwright install --with-deps chromium
+          sudo mkdir -p /opt/node22/lib/node_modules /home/user
+          sudo ln -s /tmp/pw/node_modules/playwright /opt/node22/lib/node_modules/playwright
+          sudo ln -s "$GITHUB_WORKSPACE" /home/user/Stickhero
+      - name: 게임 띄우기 (localhost:8765)
+        run: |
+          nohup /tmp/pw/node_modules/.bin/http-server -p 8765 -s -c-1 . > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8765/index.html >/dev/null && break; sleep 1; done
+      - name: 시험 돌리기
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 8
+        run: bash tools/ci/run_shard.sh
+      - name: 결과 올리기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.shard }}
+          path: |
+            ci_result.txt
+            shots/*.log
+          retention-days: 7
