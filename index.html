@@ -446,7 +446,7 @@ h2 .hb{-webkit-text-stroke:0;text-shadow:none;letter-spacing:0;font-family:"Jua"
 
 <script>
 'use strict';
-const BUILD = 605;
+const BUILD = 606;
 const BOSS_INTERVAL = 180;      // 보스 등장 간격(초)
 const WAVE_INTERVAL = 60;       // 대규모 몰이 이벤트 간격(초)
 const MAX_ENEMIES = 110;   // Build 202: 220 → 110 (화면이 너무 정신없어서) — 대신 마을 적이 조금 더 튼튼(CROWD_K)
@@ -1683,7 +1683,8 @@ function recalcStats() {
   if (p.maxHp > oldMax) p.hp += p.maxHp - oldMax;
   p.hp = Math.min(p.hp, p.maxHp);
   p.speed = 150 * (1 + 0.1 * (ps.speed || 0)) * (1 + upPct('spd') / 100) * (WK('swift') ? 1.15 : 1) * (WK('dashw') ? 1.25 : 1) * (fntK('spd') ? 1.2 : 1);   // 🍬 사탕 빠르기는 이동 때 곱함
-  p.magnet = 70 * (1 + 0.4 * (ps.magnet || 0)) * (1 + upPct('mag') / 100) * (fntK('mag') ? 2 : 1) * (WK('magw') ? 2 : 1);   /* 🧲 Build 480: 자석 주간 */   // ⛲ 🧲
+  if (g2()) p.speed *= G2.heroSpd;   // 🧑 Build 606: 성장 2단계 (제안값)
+  p.magnet = 70 * (1 + 0.4 * (ps.magnet || 0)) * (1 + upPct('mag') / 100) * (fntK('mag') ? 2 : 1) * (WK('magw') ? 2 : 1) * (g2() ? G2.heroMag : 1);   /* 🧲 Build 480: 자석 주간 · 🧑 Build 606 성장 2단계 */   // ⛲ 🧲
   p.dmgMul = (1 + 0.15 * (ps.power || 0)) * (1 + 0.1 * (G.forge || 0)) * (1 + upPct('atk') / 100) * rebornMul() * grownMul() * statueMul() * (WK('strongw') ? 1.25 : 1);   // 🗿 Build 351 동상 · 🗡 Build 509 힘센 주간
   p.maxHp = Math.round(p.maxHp * rebornMul() * grownMul() * statueMul() * (WK('glass') ? 0.5 : 1) * (WK('toughw') ? 1.3 : 1) * (fntK('hp') ? 1.3 : 1)); p.hp = Math.min(p.hp, p.maxHp);   /* 💪 Build 538: 튼튼 주간 */   // 🌀 환생 보너스 · 🗡 유리 대포 주간: 체력 절반
   if (WK('glass')) p.dmgMul *= 1.5;
@@ -1998,20 +1999,34 @@ const STORY = [
 ];
 const HAS_LOGO = true;    // img/logo.webp 사용
 // 🧑 성장 이야기 (Build 178): 해골 왕국(20칸)까지 지켜 내면 몇 년 뒤… 영웅과 동료가 어른으로 성장 (그림 grow1~3은 나중에, 없으면 글만)
+// 🧑 Build 606: 성장 시점 스위치 — 아들이 정하면 이 한 줄만 바꿈 (지금은 'stage20' = 예전 그대로)
+//   'stage20' 모험 20칸(해골 왕국) 첫 정복 · 'stage25' 모험 마지막 칸(왕들의 대결) 첫 정복 · 'reborn' 첫 환생 · 'lvl' 한 판 안에서 Lv GROW_LV가 되면 그 판만
+const GROW_WHEN = window.__growWhen || 'stage20', GROW_LV = window.__growLv || 50;
+// 🧑 Build 606: 성장 2단계 묶음 (꺼져 있음 — 주소 뒤에 ?grow2 를 붙이면 켜짐, ?grow2&grown 은 저장 없이 성장 모습 미리 보기). G2 숫자는 아직 제안값
+const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+const GROW2 = !!window.__grow2 || QS.has('grow2'), GROW_PEEK = GROW2 && (!!window.__growPeek || QS.has('grown'));
+const G2 = { size: 1.12, heroSpd: 1.1, heroMag: 1.3, heroUlt: 1.25, swordTwice: true, archerExtra: 2, bombDmg: 1.5, shieldTake: 0.35, golemR: 1.3, monHp: 1.3, monDmg: 1.15, monGold: 1.25 };
 const GROW = [
-  { img: 'grow1', cap: '해골 왕국까지 모두 지켜 낸 영웅. 사람들은 영웅을 "다섯 왕국의 영웅"이라고 불렀어요.' },
+  { img: 'grow1', cap: GROW_WHEN === 'stage25' ? '보스 대결 왕국까지 모두 이겨 낸 영웅. 사람들은 영웅을 "여섯 왕국의 영웅"이라고 불렀어요.' : GROW_WHEN === 'reborn' ? '🌀 환생의 빛 속에서 영웅이 다시 눈을 떴어요.' : GROW_WHEN === 'lvl' ? `Lv ${GROW_LV}! 수많은 싸움을 이겨 낸 영웅.` : '해골 왕국까지 모두 지켜 낸 영웅. 사람들은 영웅을 "다섯 왕국의 영웅"이라고 불렀어요.' },
   { img: 'grow2', cap: '그리고 몇 년이 흘렀어요… 꼬마 영웅과 친구들은 훌쩍 자라 어엿한 전사가 되었어요.' },
   { img: 'grow3', cap: '"더 강해진 우리가 지킨다!" 하지만 숲 너머 어둠 속에서 몬스터들도 더 무섭게 자라고 있었어요…' },
 ];
 let grownC = null;
-const isGrown = () => grownC === null ? (grownC = !!((readJSON(META_KEY) || {}).grown)) : grownC;
+const isGrown = () => GROW_PEEK || (GROW_WHEN === 'lvl' ? !!(typeof G !== 'undefined' && G && G.lvl >= GROW_LV) : grownC === null ? (grownC = !!((readJSON(META_KEY) || {}).grown)) : grownC);
 const grownMul = () => isGrown() ? 1.2 : 1;
-function setGrown() { const m = readJSON(META_KEY) || {}; if (m.grown) return; m.grown = 1; writeJSON(META_KEY, m); grownC = true; stAdd('grown'); if (G) recalcStats(); }
-function growBanner() { if (G) { banner('🧑 영웅이 성장했다!', '영웅·동료 공격·체력 +20% · 동료와 몬스터 모습이 바뀌어요', '#ffd23f', 3.4); sfx('cheer'); burst(G.p.x, G.p.y - 20, '#ffd23f', 50, 320, 6, 1); } }
-const GROW_STAGE = 20;   // Build 250: 성장은 해골 왕국(20칸) 끝 그대로 — 새 왕국을 넣어도 성장 시점은 바뀌지 않음 (성장 시점 결정은 보류 중)
-function growCheck() { // 이미 20칸을 깬 사람: 다음 판 시작할 때 한 번 보여 줌
-  if (isGrown() || bestStage() < GROW_STAGE) return;
-  setTimeout(() => { if (state !== 'play' || isGrown()) return; setGrown(); playStory(() => { state = 'play'; showOv(null); growBanner(); }, GROW); }, 900);
+const g2 = () => GROW2 && isGrown();   // 성장 2단계 능력이 켜져 있나
+// 🧑 Build 606: 성장 그림 고르기 — 2단계에선 움직이는 지금 그림을, 움직임이 없는 옛 성장 그림보다 먼저 씀 (새 성장 동작 그림이 오면 그걸로)
+const hasAnim = n => !!(WALK_SHEET[n] || ACT_SHEET[n]);
+function adultName(n) { if (!isGrown()) return n; const a = n + '_adult'; if (!SPR[a]) return n; if (GROW2 && hasAnim(n) && !hasAnim(a)) return n; return a; }
+function setGrown() { if (GROW_WHEN === 'lvl') { if (G) recalcStats(); return; } const m = readJSON(META_KEY) || {}; if (m.grown) return; m.grown = 1; writeJSON(META_KEY, m); grownC = true; stAdd('grown'); if (G) recalcStats(); }
+function growBanner() { if (G) { banner('🧑 영웅이 성장했다!', GROW_WHEN === 'lvl' ? '이번 판 동안 · 영웅·동료 공격·체력 +20%' : '영웅·동료 공격·체력 +20% · 동료와 몬스터 모습이 바뀌어요', '#ffd23f', 3.4); sfx('cheer'); burst(G.p.x, G.p.y - 20, '#ffd23f', 50, 320, 6, 1); } }
+const SKULL_END = 20;   // 해골 왕국 끝 (정복 제목용)
+const GROW_STAGE = GROW_WHEN === 'stage25' ? STAGES.length : SKULL_END;   // Build 250: 새 왕국을 넣어도 성장 시점은 바뀌지 않음 · Build 606: 시점 스위치
+const growReady = () => GROW_WHEN === 'reborn' ? rebornN() >= 1 : GROW_WHEN === 'lvl' ? false : bestStage() >= GROW_STAGE;
+function growStory() { setGrown(); playStory(() => { state = 'play'; showOv(null); growBanner(); }, GROW); }
+function growCheck() { // 이미 조건을 채운 사람: 다음 판 시작할 때 한 번 보여 줌
+  if (isGrown() || !growReady()) return;
+  setTimeout(() => { if (state !== 'play' || isGrown()) return; growStory(); }, 900);
 }
 const ENDING = [
   { img: 'end1', cap: '쿵!! 왕관 괴물 대왕이 쓰러지자, 빨간 막대 군단은 모두 숲 너머로 도망쳤어요.' },
@@ -2231,7 +2246,9 @@ function doReborn() {
   recalcStats(); p.hp = p.maxHp; G.ult = ULT_MAX;
   state = 'play'; showOv(null);
   banner(`🌀 ${m.reborn}번째 환생!`, `영구 보너스: 공격·체력 +${10 * Math.min(REBORN_MAX, m.reborn)}% · 필살기 가득!`, '#c77dff', 3.2);
-  burst(p.x, p.y - 20, '#c77dff', 60, 360, 6, 1); burst(p.x, p.y - 20, '#fff', 30, 240, 5, 0.8); G.lvlFlash = 0.8; G.shake = 12; sfx('unlock'); sfx('cheer'); saveGame(); return true;
+  burst(p.x, p.y - 20, '#c77dff', 60, 360, 6, 1); burst(p.x, p.y - 20, '#fff', 30, 240, 5, 0.8); G.lvlFlash = 0.8; G.shake = 12; sfx('unlock'); sfx('cheer'); saveGame();
+  if (GROW_WHEN === 'reborn' && !isGrown()) setTimeout(() => { if (state === 'play' && !isGrown()) growStory(); }, 1600);   /* 🧑 Build 606: 첫 환생 때 성장 (시점 스위치) */
+  return true;
 }
 $('bReborn').onclick = () => { sfx('pick'); if (confirm(`🌀 환생할까요?\n\n레벨·무기·능력은 처음(Lv 1)부터 다시 시작해요.\n마을·동료·금화·기록은 그대로예요.\n대신 영원히 공격·체력 +10%!`)) doReborn(); };
 function drawReborn(p) { const n = rebornC === null ? rebornN() : rebornC; if (!n) return;
@@ -2725,6 +2742,7 @@ function makeEnemy(type, x, y) {
   if (G && G.mode === 'stage' && G.st && G.st.rule === 'kami' && !T.boss && !e.elite && !e.golden && Math.random() < 0.25) makeElite(e, 'boom');   // 🧨 자폭 층 (Build 565)
   if (G && G.mode === 'stage' && G.st && G.st.rule === 'blink' && !T.boss && !e.elite && !e.golden && Math.random() < 0.25) makeElite(e, 'blink');   // 🌀 순간이동 층 (Build 554)
   if (G && G.mode === 'stage' && G.st && G.st.rule === 'sleep' && !T.boss && Math.random() < 0.5) { e.sleep = true; e.spd0 = e.spd; e.spd = 0; }   // 💤 졸음 층 (Build 505)   // ❄ 서리 층 (Build 476)   // 💣 폭탄 층 (Build 451)
+  if (g2() && !T.boss) { e.hp *= G2.monHp; e.maxHp *= G2.monHp; e.dmg *= G2.monDmg; e.gold *= G2.monGold; e.grownW = true; }   /* 🧑 Build 606: 성장한 세상의 몬스터 (제안값) */
   if (G && G.mode === 'stage' && G.st && G.st.arena && !T.boss) { const w = G.st.arena - 1; e.hp *= 1 + 0.18 * w; e.maxHp *= 1 + 0.18 * w; e.dmg *= 1 + 0.07 * w; if (G.st.arena % 5 === 0 && !e.elite && !e.golden && Math.random() < 0.3) makeElite(e); const R = G.st.arenaRule; if (R === 'giant') { e.hp *= 2; e.maxHp *= 2; e.r *= 1.4; e.scale = (e.scale || 1) * 1.45; e.spd *= 0.7; } else if (R === 'swift') e.spd *= 1.4; else if (R === 'swarm') { e.hp *= 0.5; e.maxHp *= 0.5; } else if (R === 'elitew' && !e.elite && !e.golden && Math.random() < 0.4) makeElite(e); else if (R === 'goldw' && !e.elite && !e.golden && Math.random() < 0.25) makeGolden(e); else if (R === 'boomw') { e.boomw = true; e.gold = Math.ceil((e.gold || 1) * 1.5); } else if (R === 'magw') { e.spd *= 1.3; e.gold = Math.ceil((e.gold || 1) * 1.5); } else if (R === 'frostw') { e.spd *= 0.85; e.gold = Math.ceil((e.gold || 1) * 1.5); } else if (R === 'twinw') { e.hp *= 0.6; e.maxHp *= 0.6; e.gold = Math.ceil((e.gold || 1) * 1.5); } else if (R === 'leechw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'leech'); } else if (R === 'armorw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'armor'); } else if (R === 'sporew') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'spore'); } else if (R === 'venomw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'venom'); } else if (R === 'goow') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'goo'); } else if (R === 'kamiw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'boom'); } else if (R === 'ghostw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'ghost'); } else if (R === 'phoenixw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'phoenix'); } else if (R === 'shieldw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'shield'); } else if (R === 'blinkw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'blink'); } else if (R === 'snipew') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (!e.elite && !e.golden && Math.random() < 0.3) makeElite(e, 'sniper'); } else if (R === 'sleepw') { e.gold = Math.ceil((e.gold || 1) * 1.5); if (Math.random() < 0.5) { e.sleep = true; e.spd0 = e.spd; e.spd = 0; } } else if (R === 'eclipse' || R === 'whirlw' || R === 'rainw' || R === 'skelw' || R === 'boltw') e.gold = Math.ceil((e.gold || 1) * (R === 'eclipse' ? 2 : 1.5)); }   // 🏟 투기장 웨이브 세기   // 🩸 흡혈 층: 적 공격 1.3배
   return e;
 }
@@ -3468,31 +3486,32 @@ function updAllies(dt) {
             G.rings.push({ x: a.x, y: a.y - 6, r: 56, life: 0.3, max: 0.3, color: '#3fa9f5' }); }
           else if (!foe.dead && Math.hypot(foe.x - a.x, foe.y - a.y) < foe.r + 40) hurtEnemy(foe, 14 * fm, ux, uy, 180);
           if (Math.random() < 0.06) sfx('meow'); });
+        if (g2() && G2.swordTwice) later(0.3, () => { if (!foe.dead && Math.hypot(foe.x - a.x, foe.y - a.y) < foe.r + 40) { hurtEnemy(foe, 14 * fm, ux, uy, 120); sfx('swing'); } });   /* 🧑 Build 606: 성장한 검사는 두 번 베기 */
       } else if (a.type === 'archer' && fd < 250) { // 활을 당겼다가 슝!
         startAct(a, 'shoot'); a.cd = 0.8; a.face = ux > 0 ? 1 : -1;
         later(SPR.ally_archer_shoot ? 0.28 : 0.22, () => { const tx = foe.dead ? a.x + ux * 100 : foe.x, ty = foe.dead ? a.y + uy * 100 : foe.y, d2 = Math.hypot(tx - a.x, ty - a.y) || 1;
           const ba = Math.atan2(ty - a.y, tx - a.x);
-          for (const off of sk ? [-0.18, 0, 0.18] : [0]) G.bullets.push({ x: a.x + a.face * 12, y: a.y - 22, vx: Math.cos(ba + off) * 520, vy: Math.sin(ba + off) * 520, r: 4, dmg: 9 * fm, life: 0.8, pierce: 0, hits: [], kind: 'arrow' });   // Lv3 특기: 3발
+          for (const off of [...(sk ? [-0.18, 0, 0.18] : [0]), ...(g2() ? [-0.32, 0.32, -0.46, 0.46].slice(0, G2.archerExtra) : [])]) G.bullets.push({ x: a.x + a.face * 12, y: a.y - 22, vx: Math.cos(ba + off) * 520, vy: Math.sin(ba + off) * 520, r: 4, dmg: 9 * fm, life: 0.8, pierce: 0, hits: [], kind: 'arrow' });   // Lv3 특기: 3발
           sfx('arrow'); });
       } else if (a.type === 'shield' && fd < foe.r + 26) { // 웅크렸다가 방패로 쾅!
         startAct(a, 'bash'); a.cd = 0.9; a.face = ux > 0 ? 1 : -1;
         later(SPR.ally_shield_bash ? 0.18 : 0.14, () => { if (!foe.dead) hurtEnemy(foe, 10 * fm, ux, uy, 520); sfx('thud'); G.shake = Math.max(G.shake, 2); if (Math.random() < 0.15) sfx('bark'); });
       } else if (a.type === 'golem' && fd < foe.r + 40) { // 주먹을 치켜들었다가 땅을 쾅! (주변 모두 밀어냄)
         startAct(a, 'slam'); a.cd = 1.7; a.face = ux > 0 ? 1 : -1;
-        later(SPR.ally_golem_slam ? 0.33 : 0.25, () => { const R = 72, gx = a.x + a.face * 14;
+        later(SPR.ally_golem_slam ? 0.33 : 0.25, () => { const R = 72 * (g2() ? G2.golemR : 1), gx = a.x + a.face * 14;
           for (const e of G.enemies) { const ex = e.x - gx, ey = e.y - a.y, ed = Math.hypot(ex, ey); if (ed < R + e.r) hurtEnemy(e, 18 * fm, ex / (ed || 1), ey / (ed || 1), 460); }
           G.rings.push({ x: gx, y: a.y, r: R, life: 0.35, max: 0.35, color: '#a3b18a' }); burst(gx, a.y, '#a3b18a', 14, 180, 5, 0.4);
           sfx('thud'); G.shake = Math.max(G.shake, 4); });
       } else if (a.type === 'bomber' && fd < 230) { // 크게 뒤로 젖혔다가 휙 던지기 (손에서 출발)
         startAct(a, 'toss'); a.cd = 2.2; a.face = ux > 0 ? 1 : -1;
         const fx = foe.x, fy = foe.y;
-        later(SPR.ally_bomber_toss ? 0.21 : 0.22, () => { G.bombs.push({ x0: a.x + a.face * (SPR.ally_bomber_toss ? 26 : 10), y0: a.y - (SPR.ally_bomber_toss ? 28 : 34), x1: fx, y1: fy, t: 0, dur: 0.6, dmg: 30 * fm, twice: sk }); sfx('toss'); });
+        later(SPR.ally_bomber_toss ? 0.21 : 0.22, () => { G.bombs.push({ x0: a.x + a.face * (SPR.ally_bomber_toss ? 26 : 10), y0: a.y - (SPR.ally_bomber_toss ? 28 : 34), x1: fx, y1: fy, t: 0, dur: 0.6, dmg: 30 * fm * (g2() ? G2.bombDmg : 1), twice: sk }); sfx('toss'); });
       }
     }
     // 맞기
     if (a.inv <= 0) for (const e of G.enemies) {
       if ((e.x - a.x) ** 2 + (e.y - a.y) ** 2 < (e.r + 10) ** 2) {
-        a.hp -= e.dmg * (a.type === 'golem' ? 0.4 : a.type === 'shield' ? 0.5 : shieldGuard(a.x, a.y)); /* 골렘은 돌이라 덜 아픔 */ a.inv = 0.8; burst(a.x, a.y - 12, '#e63946', 6, 100, 3, 0.3);
+        a.hp -= e.dmg * (a.type === 'golem' ? 0.4 : a.type === 'shield' ? (g2() ? G2.shieldTake : 0.5) : shieldGuard(a.x, a.y)); /* 골렘은 돌이라 덜 아픔 */ a.inv = 0.8; burst(a.x, a.y - 12, '#e63946', 6, 100, 3, 0.3);
         if (a.hp <= 0) { if (G.mode === 'stage' && !G.allyDownTold) { G.allyDownTold = true; bannerSoft('🐱 동료가 쓰러졌어요!', '💫 자리 옆에 1.5초 서 있으면 일으켜요', '#7bed9f', 2.4); }   /* Build 486: 처음 한 번 알려 줌 */ a.dead = true; a.reviveT = 12; burst(a.x, a.y - 12, ALLY_TYPES[a.type].color, 20, 180, 4, 0.6); floatText(a.x, a.y - 40, '으앙!', '#fff', 16, 1); }
         break;
       }
@@ -3751,7 +3770,7 @@ const ULT_MAX = 100;
 function teamUlt() { const L = G.allies.filter(a => !a.dead); if (!L.length) return;   /* 🤝 Build 461: 합동 필살기 — 영웅 필살기 때 함께 다니는 동료도 모두 필살기 (Lv5 미만은 60%) */
   L.forEach((a, i) => (a.queue = a.queue || []).push({ t: 0.35 + 0.25 * i, fn: () => { if (allyUlt(a, (1 + 0.1 * G.forge) * allyMul(a) * ((a.lvl || 1) >= 5 ? 1 : 0.6))) burst(a.x, a.y - 30, '#ffd23f', 14, 160, 4, 0.5); } }));
   floatText(G.p.x, G.p.y - 120, `🤝 합동 필살기! 동료 ${L.length}명`, '#ffd23f', 18, 1.6); stAdd('teamUlts'); questEvent('teamult'); }
-function ultGain(n) { if (!G) return; if (fntK('ult')) n *= 2; if (WK('ultw')) n *= 2; const was = (G.ult || 0) >= ULT_MAX;   // ⛲ ⚡ 2배
+function ultGain(n) { if (!G) return; if (fntK('ult')) n *= 2; if (g2()) n *= G2.heroUlt;   /* 🧑 Build 606 */ if (WK('ultw')) n *= 2; const was = (G.ult || 0) >= ULT_MAX;   // ⛲ ⚡ 2배
   G.ult = Math.min(ULT_MAX, (G.ult || 0) + n);
   if (!was && G.ult >= ULT_MAX && state === 'play') { floatText(G.p.x, G.p.y - 90, '💥 필살기 준비!', '#ff9f1c', 18, 1.4); sfx('unlock'); if (!G.ultTold) { G.ultTold = true; banner('💥 필살기 준비!', '오른쪽 💥 버튼을 눌러요 (PC: 스페이스)', '#ff9f1c', 2.2); } } }
 function castUlt() {
@@ -4274,7 +4293,7 @@ function returnBase(win) {
 }
 function showClear(st, prize, first, old) {
   state = 'result'; joy = null;
-  const all = first && st.def.goal === 'final', iceAll = first && G.stageN === 15, skullAll = first && G.stageN === GROW_STAGE, duelAll = first && G.stageN >= STAGES.length;   // 엔딩은 왕관 괴물의 성 · 얼음 나라 끝은 따로
+  const all = first && st.def.goal === 'final', iceAll = first && G.stageN === 15, skullAll = first && G.stageN === SKULL_END, growNow = first && GROW_WHEN.startsWith('stage') && G.stageN === GROW_STAGE, duelAll = first && G.stageN >= STAGES.length;   // 엔딩은 왕관 괴물의 성 · 얼음 나라 끝은 따로
   $('clrTitle').textContent = all ? '🏆 왕관 괴물 대왕 격파! 🏆' : duelAll ? '⚔ 보스 대결 왕국 정복! ⚔' : skullAll ? '💀 해골 왕국 정복! 💀' : iceAll ? '❄️ 얼음 나라 정복! ❄️' : `${st.n + 1}. ${st.def.name} 클리어!`;
   $('clrStars').innerHTML = [0, 1, 2].map(k => `<span class="${k < st.stars ? '' : 'off'}" style="animation-delay:${0.2 + k * 0.25}s">⭐</span>`).join('');
   [0, 1, 2].forEach(k => { if (k < st.stars) setTimeout(() => { tone(880 + k * 220, 0.15, 'square', 0.06, 200); vib(25); }, 200 + k * 250); });
@@ -4290,7 +4309,7 @@ function showClear(st, prize, first, old) {
     (st.newHat ? `<div class="unlock">🎩 새 모자! <b>${mIco('hat_' + st.newHat.id, '')} ${st.newHat.name}</b><br><small>시작 화면 '꾸미기'에서 쓸 수 있어요</small></div>` : '') +
     (G.raidIn > 0 ? '<br><span style="color:#ff9f1c">⚠ 적의 대군이 다가온다… 마을을 지켜라!</span>' : '');
   if (st.newUnlock) setTimeout(() => sfx('unlock'), 900);
-  $('bClrOk').textContent = all ? '엔딩 보기 ▶' : skullAll && !isGrown() ? '성장 이야기 ▶' : '마을로 ▶';
+  $('bClrOk').textContent = all ? '엔딩 보기 ▶' : growNow && !isGrown() ? '성장 이야기 ▶' : '마을로 ▶';
   showOv('ovClear');
 }
 $('bClrOk').onclick = () => {
@@ -5423,7 +5442,8 @@ function update(dt) {
   // 레벨업
   while (G.xp >= G.need) {
     G.xp -= G.need; G.lvl++; G.need = xpNeed(G.lvl); if (WK('zapw')) { const p = G.p; let n = 0; for (const o of G.enemies) if (!o.dead && !o.boss && (o.x - p.x) ** 2 + (o.y - p.y) ** 2 < 220 * 220 && n < 8) { n++; zap(p.x, p.y - 20, o.x, o.y - 20); G.hitSrc = null; hurtEnemy(o, o.maxHp * 0.5, 0, 0, 60); } if (n) stAdd('lvlZaps'); }   /* ⚡ Build 589: 번쩍 주간 */ G.pending++; lvlMilestone(G.lvl); if (WK('healw')) G.p.hp = Math.min(G.p.maxHp, G.p.hp + G.p.maxHp * 0.2);   /* 💖 Build 529: 회복 주간 */
-    if (G.lvl === REBORN_LV) banner('🌀 Lv 100! 환생할 수 있어요', '⏸ 일시정지 → 🌀 환생하기 · 영원히 공격·체력 +10%', '#c77dff', 3);
+    if (GROW_WHEN === 'lvl' && G.lvl === GROW_LV) { recalcStats(); growBanner(); }   /* 🧑 Build 606: 한 판 안에서 성장 (시점 스위치) */
+    else if (G.lvl === REBORN_LV) banner('🌀 Lv 100! 환생할 수 있어요', '⏸ 일시정지 → 🌀 환생하기 · 영원히 공격·체력 +10%', '#c77dff', 3);
     else if (G.lvl >= LVL_FREE + 5 && (G.lvl - LVL_FREE) % 10 === 5) { const s = lvlScale();   /* Build 366: Lv 15·25·35… (레벨 20·40… 축하 알림과 겹치지 않게) */ banner('😈 적들도 강해졌다!', `영웅 Lv ${G.lvl} · 적 체력 x${s.hp.toFixed(2)} · 공격 x${s.dmg.toFixed(2)}`, '#ff6b6b', 2.4); }
   }
 
@@ -6021,8 +6041,8 @@ function drawAlly(a) {
   const T = ALLY_TYPES[a.type], n = 'ally_' + a.type, blink = a.inv > 0 && Math.floor(a.inv * 20) % 2 === 0;
   if (blink) ctx.globalAlpha = 0.45;
   if (a.lvl >= 5) { ctx.save(); ctx.translate(a.x, a.y); ctx.scale(1, IK); ctx.strokeStyle = `rgba(255,210,63,${0.6 + 0.3 * Math.sin(G.t * 5)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 2, 18, 6, 0, 0, 7); ctx.stroke(); ctx.restore(); }
-  const nA = isGrown() && SPR[n + '_adult'] ? n + '_adult' : n;   // 🧑 성장한 동료 그림
-  if (SPR[n]) drawSpriteMan(nA, a.x, a.y, { face: turnF(a), phase: a.wob, hit: false, flash: false, lunge: 0, act: a.act, actT: a.actT, idle: !a.moving, walking: a.moving, s: a.lvl >= 5 ? 1.15 : 1 });
+  const nA = adultName(n);   // 🧑 성장한 동료 그림 (Build 606: adultName)
+  if (SPR[n]) drawSpriteMan(nA, a.x, a.y, { face: turnF(a), phase: a.wob, hit: false, flash: false, lunge: 0, act: a.act, actT: a.actT, idle: !a.moving, walking: a.moving, s: (a.lvl >= 5 ? 1.15 : 1) * (g2() ? G2.size : 1) });
   else {
     const P = actPose(a.act, a.actT);
     drawStickman(a.x + P.dx * a.face, a.y + P.dy, { color: T.color, s: 1, face: a.face, phase: a.wob, hit: false, flash: false, lunge: a.act ? Math.max(0, P.dx) / 60 : 0, type: 'ally' });
@@ -6137,7 +6157,7 @@ function drawStick(p) {
   const hipY = -2 - bob, neckY = -18 - bob;
   if (SPR.hero) { // 그림 주인공: 통통 튀며 걷고, 도끼질 때는 몸을 기울임
     for (let i = 0; i < p.logs; i++) drawLog(-12 + (i % 2) * 1.5, -14 - bob - i * 4.6, 0.85);
-    const HA = isGrown() && SPR.hero_adult, img = HA || SPR.hero, h = HA ? 72 : 64, ax = (HA ? SPR_INFO.hero_adult : SPR_INFO.hero).ax, w = h * img.width / img.height;   // 🧑 성장한 영웅 그림이 오면 그걸로
+    const HA = isGrown() && SPR.hero_adult, img = HA || SPR.hero, h = HA ? 72 : 64 * (g2() ? G2.size : 1), ax = (HA ? SPR_INFO.hero_adult : SPR_INFO.hero).ax, w = h * img.width / img.height;   // 🧑 성장한 영웅 그림이 오면 그걸로
     const ch = p.chop > 0 ? Math.sin((1 - p.chop / 0.2) * Math.PI) : 0;
     const tilt = p.moving ? sw * 0.08 : 0, sl = p.slam > 0 ? Math.sin(p.slam / 0.25 * Math.PI) : 0;
     const sheet = !HA && p.act === 'slash' && SPR.hero_slash;   // 베기는 연속 동작 그림으로
@@ -6494,7 +6514,7 @@ function drawEnemy(e) {
   if (e.hideT > 0) { ctx.globalAlpha = 0.18; }   // 숨은 암살자: 거의 안 보임
   else if (e.phaseT > 0) ctx.globalAlpha = 0.3 + 0.1 * Math.sin(G.t * 20);   // 👻 유령 정예
   if (e.mirror && SPR[e.mirrorSpr]) { const h = SPR_INFO[e.mirrorSpr].h * 0.7; ctx.save(); ctx.translate(e.x, e.y + e.r * 0.9); ctx.scale(G.p.x < e.x ? -1 : 1, 1); ctx.globalAlpha *= 0.62 + 0.12 * Math.sin(G.t * 8); ctx.filter = 'hue-rotate(220deg) saturate(1.4)'; spr(e.mirrorSpr, h); ctx.filter = 'none'; ctx.restore(); }   // 🪞 분신: 보스 그림을 보랏빛·반투명으로
-  else if (SPR[e.type]) drawSpriteMan(!e.golden && isGrown() && SPR[e.type + '_adult'] ? e.type + '_adult' : e.type, e.x, e.y, { face: turnF(e), phase: e.wob, hit: e.hitT > 0, hitT: e.hitT, flash: e.flash > 0 ? Math.min(1, e.flash / 0.1) : 0, ...enemyAnim(e), lunge: e.lunge, z: e.z, s: e.scale || (e.small ? 0.6 : 1), gold: e.golden });
+  else if (SPR[e.type]) drawSpriteMan(!e.golden ? adultName(e.type) : e.type, e.x, e.y, { face: turnF(e), phase: e.wob, hit: e.hitT > 0, hitT: e.hitT, flash: e.flash > 0 ? Math.min(1, e.flash / 0.1) : 0, ...enemyAnim(e), lunge: e.lunge, z: e.z, s: e.scale || (e.small ? 0.6 : 1), gold: e.golden });
   else drawStickman(e.x, e.y, { color: e.color, s: e.r / 11, face: e.face, phase: e.wob, hit: e.hitT > 0, flash: e.flash > 0, lunge: e.lunge, type: e.type });   // 그림이 없을 때만 막대 인간
   if (e.giftC && !e.dead) { const gy = e.y - 60 * (e.scale || 1) - Math.abs(Math.sin(G.t * 4 + e.x)) * 4, im = bakedIco('i_gift', 18); if (im) ctx.drawImage(im, e.x - 9 * im.width / im.height, gy - 9, 18 * im.width / im.height, 18); else { ctx.fillStyle = '#fff'; ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🎁', e.x, gy); } }   // 🎁 선물 쿠키 표시 (Build 391)
   ctx.globalAlpha = 1;
@@ -6695,7 +6715,7 @@ function drawWorld() {
       ctx.restore();
     }
   }
-  for (const c of G.corpses) if (SPR[c.type]) drawSpriteMan(!c.golden && isGrown() && SPR[c.type + '_adult'] ? c.type + '_adult' : c.type, c.x, c.y, { face: 1, phase: 0, hit: false, flash: false, lunge: 0, rot: c.rot, z: c.z + 6, alpha: Math.min(1, c.life * 2) }); else drawStickman(c.x, c.y, { color: c.color, s: c.s, face: 1, phase: 0, hit: true, flash: false, lunge: 0, type: c.type, rot: c.rot, z: c.z + 6, alpha: Math.min(1, c.life * 2) });
+  for (const c of G.corpses) if (SPR[c.type]) drawSpriteMan(!c.golden ? adultName(c.type) : c.type, c.x, c.y, { face: 1, phase: 0, hit: false, flash: false, lunge: 0, rot: c.rot, z: c.z + 6, alpha: Math.min(1, c.life * 2) }); else drawStickman(c.x, c.y, { color: c.color, s: c.s, face: 1, phase: 0, hit: true, flash: false, lunge: 0, type: c.type, rot: c.rot, z: c.z + 6, alpha: Math.min(1, c.life * 2) });
   // 회전 칼
   if (G.weapons.sword && G.deadT <= 0 && !p.dead) {
     const s = wStat('sword');
