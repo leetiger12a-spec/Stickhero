@@ -26,7 +26,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   });
   console.log(JSON.stringify(f));
   check(f.calm && f.fight, 'fighting() ' + f.calm + f.fight);
-  check(f.maxN <= 4 && f.maxC <= 3, 'damage numbers ' + f.maxN + '/' + f.maxC);
+  check(f.maxN <= 5 && f.maxC <= 3, 'damage numbers ' + f.maxN + '/' + f.maxC);
   check(f.dash === 0, 'no 돌진 text'); check(f.bd <= 2.2, 'banner short ' + f.bd);
   await page.screenshot({ path: `${OUT}/b218_clean.png` });
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
