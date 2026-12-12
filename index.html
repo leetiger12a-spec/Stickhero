@@ -2007,7 +2007,7 @@ const QS = (() => { try { return new URLSearchParams(location.search); } catch (
 const GROW2 = !!window.__grow2 || QS.has('grow2'), GROW_PEEK = GROW2 && (!!window.__growPeek || QS.has('grown'));
 const G2 = { size: 1.12, heroSpd: 1.1, heroMag: 1.3, heroUlt: 1.25, swordTwice: true, archerExtra: 2, bombDmg: 1.5, shieldTake: 0.35, golemR: 1.3, monHp: 1.3, monDmg: 1.15, monGold: 1.25 };
 const GROW = [
-  { img: 'grow1', cap: GROW_WHEN === 'stage25' ? '보스 대결 왕국까지 모두 이겨 낸 영웅. 사람들은 영웅을 "여섯 왕국의 영웅"이라고 불렀어요.' : GROW_WHEN === 'reborn' ? '🌀 환생의 빛 속에서 영웅이 다시 눈을 떴어요.' : GROW_WHEN === 'lvl' ? `Lv ${GROW_LV}! 수많은 싸움을 이겨 낸 영웅.` : '해골 왕국까지 모두 지켜 낸 영웅. 사람들은 영웅을 "다섯 왕국의 영웅"이라고 불렀어요.' },
+  { img: 'grow1', cap: GROW_WHEN === 'stage25' ? '보스 대결 왕국까지 모두 이겨 낸 영웅. 사람들은 영웅을 "여섯 왕국의 영웅"이라고 불렀어요.' : GROW_WHEN === 'reborn' ? '🌀 환생의 빛 속에서 영웅이 다시 깨어났어요.' : GROW_WHEN === 'lvl' ? `Lv ${GROW_LV}! 수많은 싸움을 이겨 낸 영웅.` : '해골 왕국까지 모두 지켜 낸 영웅. 사람들은 영웅을 "다섯 왕국의 영웅"이라고 불렀어요.' },
   { img: 'grow2', cap: '그리고 몇 년이 흘렀어요… 꼬마 영웅과 친구들은 훌쩍 자라 어엿한 전사가 되었어요.' },
   { img: 'grow3', cap: '"더 강해진 우리가 지킨다!" 하지만 숲 너머 어둠 속에서 몬스터들도 더 무섭게 자라고 있었어요…' },
 ];
