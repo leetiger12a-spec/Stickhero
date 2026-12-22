@@ -1,4 +1,4 @@
-// Build 599: 🪨 탑 돌갑옷 층 — 적의 약 25%가 돌갑옷 정예, 보상 1.4배, 특별 층 22종
+// Build 599: 🪨 탑 돌갑옷 층 — 적의 약 25%가 돌갑옷 정예, 보상 1.4배, 특별 층 23종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -8,6 +8,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(800); await page.click('#bStart'); await page.waitForTimeout(400);
   const r = await page.evaluate(() => { window.__towerRule = 'armor'; SH.tower(12); const G = SH.G; G.p.hp = G.p.maxHp = 1e9; let n = 0; for (let i = 0; i < 400; i++) if (makeEnemy('grunt', 0, 0).elite === 'armor') n++;
     const g0 = G.gold; G.enemies.length = 0; stageClear(G.p.x, G.p.y); return { rule: G.st.rule, ratio: n / 400, prize: G.gold - g0, n: Object.keys(TOWER_RULES).length }; });
-  console.log(JSON.stringify(r)); check(r.rule === 'armor' && r.ratio > 0.17 && r.ratio < 0.33 && r.prize === Math.round((15 + 12 * 6) * 1.4) && r.n === 22, 'armor floor');
+  console.log(JSON.stringify(r)); check(r.rule === 'armor' && r.ratio > 0.17 && r.ratio < 0.33 && r.prize === Math.round((15 + 12 * 6) * 1.4) && r.n === 23, 'armor floor');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();

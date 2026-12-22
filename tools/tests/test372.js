@@ -1,4 +1,4 @@
-// Build 503: 🧊 얼음 감옥 정예 — 3초마다 영웅 발밑에 파란 원(1초) → 맞으면 다치고 1.6초 느려짐, 정예 22종
+// Build 503: 🧊 얼음 감옥 정예 — 3초마다 영웅 발밑에 파란 원(1초) → 맞으면 다치고 1.6초 느려짐, 정예 23종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };

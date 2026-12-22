@@ -1,4 +1,4 @@
-// Build 542: 🔥 투기장 불사조 웨이브 — 적의 약 30%가 불사조 정예, 금화 1.5배, 웨이브 22종
+// Build 542: 🔥 투기장 불사조 웨이브 — 적의 약 30%가 불사조 정예, 금화 1.5배, 웨이브 23종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
