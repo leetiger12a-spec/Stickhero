@@ -1,4 +1,4 @@
-// Build 591: 🦇 흡혈 정예 — 영웅에게 닿으면 자기 체력 15% 회복(기록 leechSips), 정예 31종
+// Build 591: 🦇 흡혈 정예 — 영웅에게 닿으면 자기 체력 15% 회복(기록 leechSips), 정예 32종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
@@ -10,6 +10,6 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
     const e = makeEnemy('grunt', p.x, p.y); makeElite(e, 'leech'); e.maxHp = 1000; e.hp = 500; G.enemies.push(e); p.inv = 0; await new Promise(q => setTimeout(q, 150)); const hp1 = e.hp;
     e.dead = true; G.enemies = []; const k = makeEnemy('grunt', p.x + 300, p.y); makeElite(k, 'leech'); G.enemies.push(k); G.hitSrc = null; hurtEnemy(k, 1e12, 0, 0, 0);
     return { hp1, sips: ST.leechSips || 0, st: ST.leechElites || 0, kinds: Object.keys(ELITE_K).length }; });
-  console.log(JSON.stringify(r)); check(r.hp1 > 600 && r.hp1 <= 650 && r.sips === 1 && r.st === 1 && r.kinds === 31, 'leech elite');
+  console.log(JSON.stringify(r)); check(r.hp1 > 600 && r.hp1 <= 650 && r.sips === 1 && r.st === 1 && r.kinds === 32, 'leech elite');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(' -', e)); process.exit(errors.length ? 1 : 0);
 })();
