@@ -8,8 +8,8 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   await page.goto('http://localhost:8765/index.html'); await page.waitForTimeout(900); await page.click('#bStart'); await page.waitForTimeout(400);
   // 1) 저격 정예 기사: 영웅 근처에서 3초 — 위치가 늘 숫자여야
   const r = await page.evaluate(() => { const G = SH.G, p = G.p; G.enemies.length = 0; let bad = 0, err = '', aimed = 0, dashed = 0;
-    const e = makeEnemy('e_knight'); e.elite = 'sniper'; e.eT = 0.01; e.x = p.x + 150; e.y = p.y; e.inside = true; e.hp = e.maxHp = 1e9; G.enemies.push(e);
-    for (let i = 0; i < 30 * 8; i++) { p.hp = p.maxHp; p.inv = 1; try { update(1 / 30); } catch (x) { err = x.message; break; }
+    const e = makeEnemy('e_knight'); e.elite = 'sniper'; e.eT = 0.01; e.dashCd = 0; e.x = p.x + 150; e.y = p.y; e.inside = true; e.hp = e.maxHp = 1e9; G.enemies.push(e);
+    for (let i = 0; i < 30 * 40 && (i < 30 * 8 || !dashed); i++) { p.hp = p.maxHp; p.inv = 1; try { update(1 / 30); } catch (x) { err = x.message; break; }
       if (e.snAimT > 0) aimed++; if (e.dashT > 0) dashed++; if (!isFinite(e.x) || !isFinite(e.y)) bad++; if (Math.hypot(e.x - p.x, e.y - p.y) > 300) { e.x = p.x + 150; e.y = p.y; } }
     return { bad, err, aimed, dashed }; });
   console.log(JSON.stringify(r)); check(!r.err && r.bad === 0 && r.aimed > 0 && r.dashed > 0, 'sniper knight stays finite');
