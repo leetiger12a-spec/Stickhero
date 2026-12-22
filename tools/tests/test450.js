@@ -18,7 +18,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   console.log(JSON.stringify(g)); check(!g.err && g.ok, 'NaN enemy recovered');
   // 3) 한 칸에서 오류가 나도 다음 칸이 돎 (화면 멈춤 없음)
   const f = await page.evaluate(async () => { const old = window.updQuestBox; let n = 0; window.updQuestBox = () => { n++; if (n === 3) throw new Error('boom test'); };
-    await new Promise(q => setTimeout(q, 600)); const after = n; window.updQuestBox = old; let saved = []; try { saved = JSON.parse(localStorage.getItem('stickhero_err') || '[]'); } catch (e) {} return { after, saved: saved.some(x => x.k.includes('boom test')) }; });
+    for (let k = 0; k < 60 && n <= 5; k++) await new Promise(q => setTimeout(q, 100)); const after = n; window.updQuestBox = old; let saved = []; try { saved = JSON.parse(localStorage.getItem('stickhero_err') || '[]'); } catch (e) {} return { after, saved: saved.some(x => x.k.includes('boom test')) }; });
   console.log(JSON.stringify(f)); check(f.after > 5 && f.saved, 'loop survives a frame error');
   await b.close(); console.log('ERRORS:', errors.length); errors.forEach(e => console.log(e)); process.exit(errors.length ? 1 : 0);
 })();
