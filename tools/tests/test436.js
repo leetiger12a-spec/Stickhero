@@ -1,4 +1,4 @@
-// Build 585: 🍄 투기장 포자 웨이브 — 적의 약 30%가 포자 정예, 금화 1.5배, 웨이브 27종
+// Build 585: 🍄 투기장 포자 웨이브 — 적의 약 30%가 포자 정예, 금화 1.5배, 웨이브 28종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };

@@ -1,4 +1,4 @@
-// Build 552: 🧨 자폭 정예 — 영웅이 80 안에 오면 멈추고 빨간 원(85, 1초) → 펑! 스스로 쓰러짐(기록), 원 안 영웅은 다침, 정예 27종
+// Build 552: 🧨 자폭 정예 — 영웅이 80 안에 오면 멈추고 빨간 원(85, 1초) → 펑! 스스로 쓰러짐(기록), 원 안 영웅은 다침, 정예 28종
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 (async () => {
   const b = await chromium.launch(); const errors = []; const check = (c, m) => { if (!c) errors.push(m); };
