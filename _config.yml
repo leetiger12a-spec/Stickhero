@@ -1,0 +1,3 @@
+# GitHub Pages(Jekyll) 설정 — Build 613: art/(받은 그림 원본, 게임은 안 씀)는 게임 사이트 배포에서 뺌. 저장소에는 그대로 남음.
+exclude:
+  - art
